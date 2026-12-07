@@ -1,0 +1,51 @@
+{
+ "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+ "failures": {},
+ "arms": {
+  "pearson_signed": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:43:44+0100"
+  },
+  "pearson_motif": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:43:44+0100"
+  },
+  "pearson_motif_genetf": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:43:44+0100"
+  },
+  "grnboost2": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:45:45+0100"
+  },
+  "grnboost2_motif": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:45:45+0100"
+  },
+  "grnboost2_motif_genetf": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:45:45+0100"
+  },
+  "regdiffusion": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:54:04+0100"
+  },
+  "regdiffusion_motif": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:54:04+0100"
+  },
+  "regdiffusion_motif_genetf": {
+   "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+   "status": "done",
+   "started_at": "2026-10-29T17:54:04+0100"
+  }
+ }
+}

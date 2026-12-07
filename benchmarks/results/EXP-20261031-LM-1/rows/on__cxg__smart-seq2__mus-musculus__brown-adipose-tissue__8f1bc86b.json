@@ -1,0 +1,24 @@
+{
+ "arm": "on",
+ "genes_in_db": 1138,
+ "genes_total": 1140,
+ "m_pearson_motif_auto_auprc_ratio": 1.58116325292128,
+ "m_pearson_motif_auto_epr": 2.70802757152729,
+ "m_pearson_motif_baseline_auprc_ratio": 1.58116325292128,
+ "m_pearson_motif_baseline_epr": 2.70802757152729,
+ "m_pearson_signed_auto_auprc_ratio": 1.4735152288849198,
+ "m_pearson_signed_auto_epr": 2.410442124106708,
+ "m_pearson_signed_baseline_auprc_ratio": 1.4735152288849198,
+ "m_pearson_signed_baseline_epr": 2.410442124106708,
+ "n_blocked": 0,
+ "n_eval": 13493,
+ "n_eval_in": 13493,
+ "n_eval_renamed": 8,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "snapshot_sha256": {
+  "MRK_ENSEMBL.rpt": "1c8ee6e696bc30dbe3eea7d73e58a1fe9c6ec38674db8ddf2f762babcae096eb",
+  "MRK_List1.rpt": "eb3533f2cd093d47fc554f7dd8cd7c3d462e361fbe7e60e1c96beefdb4df1f8a"
+ },
+ "task": "cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+}

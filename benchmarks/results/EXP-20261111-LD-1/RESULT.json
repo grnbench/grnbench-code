@@ -1,0 +1,27 @@
+{
+  "code_commit": "f36ad4ad5a8e55d3dd12ee5d9f583797cb9664e8",
+  "experiment": "EXP-20261111-LD-1",
+  "gate": {
+    "max_rss_gib": 64.0,
+    "memory_pass": false,
+    "primary_pass": false,
+    "terminal_row_pass": false
+  },
+  "job_id": "754206",
+  "memory_stages": {
+    "count": 4,
+    "last": "screen-start",
+    "parent_peak_rss_mib_before_oom": 12686.3
+  },
+  "row": {
+    "expected": 1,
+    "observed": 0
+  },
+  "slurm": {
+    "elapsed": "03:59:49",
+    "exit_code": "0:125",
+    "max_rss_gib": 96.000290,
+    "max_rss_kib": 100663600,
+    "state": "OUT_OF_MEMORY"
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "arm": "null",
+ "genes_in_db": 913,
+ "genes_total": 1128,
+ "m_pearson_motif_auto_auprc_ratio": 1.7563680071695358,
+ "m_pearson_motif_auto_epr": 2.8968955448882525,
+ "m_pearson_motif_baseline_auprc_ratio": 1.7563680071695358,
+ "m_pearson_motif_baseline_epr": 2.8968955448882525,
+ "m_pearson_signed_auto_auprc_ratio": 1.5376412324371675,
+ "m_pearson_signed_auto_epr": 3.0808254207541736,
+ "m_pearson_signed_baseline_auprc_ratio": 1.5376412324371675,
+ "m_pearson_signed_baseline_epr": 3.0808254207541736,
+ "n_eval": 13496,
+ "n_eval_in": 13496,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834"
+}

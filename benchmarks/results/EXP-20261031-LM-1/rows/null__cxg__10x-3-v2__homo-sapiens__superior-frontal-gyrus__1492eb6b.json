@@ -1,0 +1,18 @@
+{
+ "arm": "null",
+ "genes_in_db": 846,
+ "genes_total": 1133,
+ "m_pearson_motif_auto_auprc_ratio": 1.6619240641360957,
+ "m_pearson_motif_auto_epr": 2.2160634147744154,
+ "m_pearson_motif_baseline_auprc_ratio": 1.6619240641360957,
+ "m_pearson_motif_baseline_epr": 2.2160634147744154,
+ "m_pearson_signed_auto_auprc_ratio": 1.2784536994597322,
+ "m_pearson_signed_auto_epr": 1.9764889915555597,
+ "m_pearson_signed_baseline_auprc_ratio": 1.2784536994597322,
+ "m_pearson_signed_baseline_epr": 1.9764889915555597,
+ "n_eval": 13469,
+ "n_eval_in": 13469,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+}

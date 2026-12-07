@@ -1,0 +1,56 @@
+[
+ {
+  "id": "V1",
+  "text": "random_baseline, each family: median AUPRC / expected random AUPRC in (0.7, 1.4), median AUROC in (0.45, 0.55)",
+  "passed": false,
+  "detail": "beeline_curated (n=30): ratio 1.1, AUROC 0.551 OUT; beeline_synthetic (n=180): ratio 0.851, AUROC 0.5; sergio (n=30): ratio 0.897, AUROC 0.462; sergio_stability (n=12): ratio 0.997, AUROC 0.49; sergio_tflist (n=30): ratio 0.966, AUROC 0.467"
+ },
+ {
+  "id": "V2",
+  "text": "shuffled truth, all models, each family: median AUPRC / expected random AUPRC in (0.7, 1.4), median AUROC in (0.45, 0.55)",
+  "passed": false,
+  "detail": "beeline_curated (n=630): ratio 0.926, AUROC 0.5; beeline_synthetic (n=3780): ratio 0.849, AUROC 0.485; sergio (n=620): ratio 1.05, AUROC 0.499; sergio_stability (n=252): ratio 0.99, AUROC 0.425 OUT; sergio_tflist (n=626): ratio 0.991, AUROC 0.501"
+ },
+ {
+  "id": "V3a",
+  "text": "SERGIO (no TF list): network-median AUPRC / expected random AUPRC >= 2 on >= 5 of the networks, each method",
+  "passed": true,
+  "detail": "genie3: 5/6; grnboost2: 6/6; pearson_signed: 6/6; spearman_signed: 6/6; mutual_info: 6/6; clr: 6/6; random_forest: 6/6"
+ },
+ {
+  "id": "V3b",
+  "text": "SERGIO (true regulators as TF list, TF x genes): network-median AUPRC / expected random AUPRC >= 2 on >= 5 of the networks, each method",
+  "passed": false,
+  "detail": "genie3: 6/6; grnboost2: 4/6; pearson_signed: 6/6; spearman_signed: 6/6; mutual_info: 6/6; clr: 6/6; random_forest: 6/6"
+ },
+ {
+  "id": "V4",
+  "text": "BEELINE synthetic (2000 and 5000 cells): (a) LI >2 for >=5 methods, (b) LL >5 for >=2, (c) TF >=2 for <=1, (d) LI and LL above TF",
+  "passed": false,
+  "detail": "(a) dyn-LI: genie3 2.51, grnboost2 2.32, pearson_signed 2.44, spearman_signed 2.14, mutual_info 2.31, clr 2.71, ppcor 3 | (b) dyn-LL: genie3 5.88, grnboost2 4.83, pearson_signed 6.83, spearman_signed 4.73, mutual_info 5.85, clr 8.17, ppcor 8.5 | (c) dyn-TF: genie3 1.79, grnboost2 1.57, pearson_signed 1.52, spearman_signed 1.63, mutual_info 2.17, clr 2.03, ppcor 1.74 | (d) median over methods LI 2.44, LL 5.88, TF 1.74"
+ },
+ {
+  "id": "V5",
+  "text": "BEELINE curated: VSC >2.5, HSC in [1.5, 3.0], mCAD <=1.5 for genie3 and grnboost2",
+  "passed": false,
+  "detail": "VSC genie3 2.77 (> 2.5); VSC grnboost2 2.21 (> 2.5); HSC genie3 2.06 (in (1.5, 3.0)); HSC grnboost2 1.69 (in (1.5, 3.0)); mCAD genie3 0.859 (<= 1.5); mCAD grnboost2 0.808 (<= 1.5)"
+ },
+ {
+  "id": "V6",
+  "text": "same seed run twice gives identical edges, every method on every repeat dataset",
+  "passed": true,
+  "detail": "294 method runs; non-deterministic: none; random_baseline changes with another seed in 14/14 runs"
+ },
+ {
+  "id": "V7",
+  "text": "AUPRC unchanged (within 1e-09) after a gene-column shuffle: pearson_signed, spearman_signed, mutual_info, clr, ppcor",
+  "passed": true,
+  "detail": "70 runs; changed: none"
+ },
+ {
+  "id": "V8",
+  "text": "every (dataset, method) of <= 200 genes has a result or a named refusal",
+  "passed": true,
+  "detail": "5712/5712 present"
+ }
+]

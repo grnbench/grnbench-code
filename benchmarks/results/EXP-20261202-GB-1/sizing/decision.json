@@ -1,0 +1,216 @@
+{
+ "P_seconds": 131.45,
+ "T_after_seconds": 10615.950000000004,
+ "T_before_seconds": 10615.950000000004,
+ "availability": [],
+ "budget_hours": 4,
+ "budget_table": [
+  {
+   "method": "genie3",
+   "standalone_seconds": 7261.700000000001,
+   "t_seconds": 7261.700000000001
+  },
+  {
+   "method": "random_forest",
+   "standalone_seconds": 729.5999999999999,
+   "t_seconds": 729.5999999999999
+  },
+  {
+   "method": "extra_trees",
+   "standalone_seconds": 660.7,
+   "t_seconds": 660.7
+  },
+  {
+   "method": "regdiffusion",
+   "standalone_seconds": 591.2,
+   "t_seconds": 591.2
+  },
+  {
+   "method": "gradient_boosting",
+   "standalone_seconds": 573.6,
+   "t_seconds": 573.6
+  },
+  {
+   "method": "grnboost2",
+   "standalone_seconds": 85.5,
+   "t_seconds": 85.5
+  },
+  {
+   "method": "community",
+   "standalone_seconds": 83.6,
+   "t_seconds": 83.6
+  },
+  {
+   "method": "aracne3",
+   "standalone_seconds": 79.4,
+   "t_seconds": 79.4
+  },
+  {
+   "method": "tigress",
+   "standalone_seconds": 76.6,
+   "t_seconds": 76.6
+  },
+  {
+   "method": "pearson_cistarget",
+   "standalone_seconds": 66.3,
+   "t_seconds": 63.9
+  },
+  {
+   "method": "grnboost2_cistarget",
+   "standalone_seconds": 139.9,
+   "t_seconds": 54.400000000000006
+  },
+  {
+   "method": "bbsr",
+   "standalone_seconds": 50.5,
+   "t_seconds": 50.5
+  },
+  {
+   "method": "clr",
+   "standalone_seconds": 49.3,
+   "t_seconds": 49.3
+  },
+  {
+   "method": "pcnet",
+   "standalone_seconds": 46.8,
+   "t_seconds": 46.8
+  },
+  {
+   "method": "lasso",
+   "standalone_seconds": 26.1,
+   "t_seconds": 26.1
+  },
+  {
+   "method": "aracne_dpi",
+   "standalone_seconds": 8.7,
+   "t_seconds": 8.7
+  },
+  {
+   "method": "mrnet",
+   "standalone_seconds": 8.3,
+   "t_seconds": 8.3
+  },
+  {
+   "method": "mutual_info",
+   "standalone_seconds": 7.9,
+   "t_seconds": 7.9
+  },
+  {
+   "method": "ppcor",
+   "standalone_seconds": 5.9,
+   "t_seconds": 5.9
+  },
+  {
+   "method": "motif_prior",
+   "standalone_seconds": 4.6,
+   "t_seconds": 4.6
+  },
+  {
+   "method": "spearman_signed",
+   "standalone_seconds": 3.0,
+   "t_seconds": 3.0
+  },
+  {
+   "method": "bicor",
+   "standalone_seconds": 2.6,
+   "t_seconds": 2.6
+  },
+  {
+   "method": "wgcna_tom",
+   "standalone_seconds": 2.6,
+   "t_seconds": 2.6
+  },
+  {
+   "method": "pearson_signed",
+   "standalone_seconds": 2.4,
+   "t_seconds": 2.4
+  },
+  {
+   "method": "propr_rho",
+   "standalone_seconds": 2.4,
+   "t_seconds": 2.4
+  },
+  {
+   "method": "pearson_motif",
+   "standalone_seconds": 4.6,
+   "t_seconds": 2.1999999999999997
+  },
+  {
+   "method": "grnboost2_motif",
+   "standalone_seconds": 86.5,
+   "t_seconds": 1.0
+  },
+  {
+   "method": "regdiffusion_motif",
+   "standalone_seconds": 537.0,
+   "t_seconds": 0.0
+  }
+ ],
+ "final_models": [
+  "spearman_signed",
+  "pearson_signed",
+  "mutual_info",
+  "clr",
+  "aracne3",
+  "ppcor",
+  "lasso",
+  "random_forest",
+  "genie3",
+  "grnboost2",
+  "regdiffusion",
+  "motif_prior",
+  "pearson_motif",
+  "grnboost2_motif",
+  "regdiffusion_motif",
+  "pearson_cistarget",
+  "grnboost2_cistarget",
+  "bicor",
+  "wgcna_tom",
+  "propr_rho",
+  "aracne_dpi",
+  "mrnet",
+  "tigress",
+  "bbsr",
+  "pcnet",
+  "extra_trees",
+  "gradient_boosting",
+  "community"
+ ],
+ "larger_dataset": "cxg__10x-3-v2__mus-musculus__spinal-cord__989a76f9",
+ "limit_hours_per_method_arm": 2,
+ "methods": [
+  "spearman_signed",
+  "pearson_signed",
+  "mutual_info",
+  "clr",
+  "aracne3",
+  "ppcor",
+  "lasso",
+  "random_forest",
+  "genie3",
+  "grnboost2",
+  "regdiffusion",
+  "motif_prior",
+  "pearson_motif",
+  "grnboost2_motif",
+  "regdiffusion_motif",
+  "pearson_cistarget",
+  "grnboost2_cistarget",
+  "bicor",
+  "wgcna_tom",
+  "propr_rho",
+  "aracne_dpi",
+  "mrnet",
+  "tigress",
+  "bbsr",
+  "pcnet",
+  "extra_trees",
+  "gradient_boosting",
+  "community"
+ ],
+ "models_string": "spearman_signed+pearson_signed+mutual_info+clr+aracne3+ppcor+lasso+random_forest+genie3+grnboost2+regdiffusion+motif_prior+pearson_motif+grnboost2_motif+regdiffusion_motif+pearson_cistarget+grnboost2_cistarget+bicor+wgcna_tom+propr_rho+aracne_dpi+mrnet+tigress+bbsr+pcnet+extra_trees+gradient_boosting+community",
+ "removed_for_budget": [],
+ "too_slow": [],
+ "unresolved": [],
+ "warnings": []
+}

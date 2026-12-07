@@ -1,0 +1,47 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+runs/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+# OS files
+desktop.ini
+Thumbs.db
+.DS_Store
+OUT/
+.ruff_cache/
+
+# Data and run outputs never go in git
+data/
+grnbench_data/
+grnbench-data/
+result_logs/
+logs/
+work/
+*.h5ad
+*.loom
+*.mtx
+*.mtx.gz
+*.feather
+cistarget/
+# Per-user HPC settings
+.env.hpc
+
+# LaTeX build by-products (the .tex sources are generated and committed)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+*.bbl
+*.blg
+*.toc
+
+# written by hpc/hpc.sh sync (and local smoke tests of the job script)
+GIT_COMMIT

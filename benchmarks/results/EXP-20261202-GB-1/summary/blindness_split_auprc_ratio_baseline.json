@@ -1,0 +1,68 @@
+{
+  "family": "auprc_ratio_baseline",
+  "source": "auprc_ratio_baseline/comparison.json",
+  "n_methods": 28,
+  "n_pairs": 378,
+  "classes": "both, one, none = how many methods of the pair are in the list",
+  "registered_nine": {
+    "methods": [
+      "clr",
+      "grnboost2",
+      "grnboost2_motif",
+      "motif_prior",
+      "pearson_motif",
+      "pearson_signed",
+      "regdiffusion",
+      "regdiffusion_motif",
+      "spearman_signed"
+    ],
+    "split": {
+      "both": {
+        "pairs": 36,
+        "supported": 23,
+        "unresolved": 13
+      },
+      "one": {
+        "pairs": 171,
+        "supported": 124,
+        "unresolved": 47
+      },
+      "none": {
+        "pairs": 171,
+        "supported": 122,
+        "unresolved": 49
+      }
+    }
+  },
+  "ten": {
+    "methods": [
+      "clr",
+      "grnboost2",
+      "grnboost2_cistarget",
+      "grnboost2_motif",
+      "motif_prior",
+      "pearson_motif",
+      "pearson_signed",
+      "regdiffusion",
+      "regdiffusion_motif",
+      "spearman_signed"
+    ],
+    "split": {
+      "both": {
+        "pairs": 45,
+        "supported": 32,
+        "unresolved": 13
+      },
+      "one": {
+        "pairs": 180,
+        "supported": 130,
+        "unresolved": 50
+      },
+      "none": {
+        "pairs": 153,
+        "supported": 107,
+        "unresolved": 46
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "committed_mean_effect": 0.14852359688659728,
+  "comparisons_checked": 4,
+  "comparisons_differing": [],
+  "comparisons_same": true,
+  "equivalence": {
+    "alpha": 0.05,
+    "delta": 0.02,
+    "equivalent": true,
+    "mean_diff": 0.0,
+    "n": 119,
+    "p_lower": 0.0,
+    "p_tost": 0.0,
+    "p_upper": 0.0,
+    "se": 0.0
+  },
+  "expected_rows": 4,
+  "level2": true,
+  "planned_tasks_committed": 120,
+  "planned_tasks_rerun": 120,
+  "planned_tasks_same": true,
+  "primary_inputs": 238,
+  "primary_inputs_outside_rtol_1e-6": 0,
+  "rerun_mean_effect": 0.14852359688659728,
+  "scored_tasks_committed": 119,
+  "scored_tasks_rerun": 119,
+  "scored_tasks_same": true,
+  "unscored_committed": [
+    "cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9"
+  ],
+  "unscored_rerun": [
+    "cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9"
+  ]
+}

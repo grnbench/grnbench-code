@@ -1,0 +1,18 @@
+{
+ "arm": "null",
+ "genes_in_db": 911,
+ "genes_total": 1126,
+ "m_pearson_motif_auto_auprc_ratio": 1.5582633877502265,
+ "m_pearson_motif_auto_epr": 1.951301800840887,
+ "m_pearson_motif_baseline_auprc_ratio": 1.5582633877502265,
+ "m_pearson_motif_baseline_epr": 1.951301800840887,
+ "m_pearson_signed_auto_auprc_ratio": 1.3777661093005484,
+ "m_pearson_signed_auto_epr": 1.7485691462080672,
+ "m_pearson_signed_baseline_auprc_ratio": 1.3777661093005484,
+ "m_pearson_signed_baseline_epr": 1.7485691462080672,
+ "n_eval": 13488,
+ "n_eval_in": 13488,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f"
+}

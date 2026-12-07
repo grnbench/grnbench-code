@@ -1,0 +1,23 @@
+{
+ "arm": "on",
+ "genes_in_db": 1056,
+ "genes_total": 1112,
+ "m_pearson_motif_auto_auprc_ratio": 1.4277969322643405,
+ "m_pearson_motif_auto_epr": 2.176098822177535,
+ "m_pearson_motif_baseline_auprc_ratio": 1.3920068376919585,
+ "m_pearson_motif_baseline_epr": 1.8912200867167996,
+ "m_pearson_signed_auto_auprc_ratio": 1.3518241388872192,
+ "m_pearson_signed_auto_epr": 2.2631427750646367,
+ "m_pearson_signed_baseline_auprc_ratio": 1.2800906477257077,
+ "m_pearson_signed_baseline_epr": 2.096787487446887,
+ "n_blocked": 0,
+ "n_eval": 12267,
+ "n_eval_in": 12267,
+ "n_eval_renamed": 3,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "snapshot_sha256": {
+  "hgnc_complete_set.txt": "d93ce6b22d01dc1e1ded28857246951d605ead47ed17ef973ad1142b1d13bed0"
+ },
+ "task": "cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+}

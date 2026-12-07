@@ -1,0 +1,46 @@
+{
+  "h5ad": "k562.h5ad",
+  "tfs_file": "collectri_human.tsv",
+  "n_cells": 297547,
+  "n_genes": 8248,
+  "perturbation_col": "perturbation",
+  "control_label": "control",
+  "construct_col": "guide_id",
+  "constructs_present": true,
+  "normalisation": "counts / core_scale_factor per cell (obs column; Replogle 2022 size factor on core genes); log1p for the rank test",
+  "control_split": {
+    "method": "barcodes sorted, permuted with np.random.default_rng(seed), first half = inference, second half = truth",
+    "seed": 0,
+    "n_controls": 75328,
+    "n_inference": 37664,
+    "n_truth": 37664
+  },
+  "seeds": {
+    "split": 0,
+    "truth_controls": 1,
+    "tf_cell_cap": 2
+  },
+  "rule": {
+    "n_truth_controls": 3000,
+    "max_cells_per_tf": 200,
+    "min_kd": 0.7,
+    "min_cells_per_construct": 20,
+    "min_detection": 0.05,
+    "fdr": 0.05,
+    "min_abs_log2fc": 0.25,
+    "pseudocount": 0.1,
+    "min_responders": 11,
+    "test": "scipy.stats.mannwhitneyu asymptotic (continuity, tie-corrected) per gene on log1p counts / core_scale_factor, BH within TF over tested genes",
+    "sign_agreement": "per-construct pseudobulk log2FC (all cells of kept constructs), same sign in every kept construct; only tested when >= 2 kept constructs (units.tsv sign_test)"
+  },
+  "n_tfs_in_reference": 1185,
+  "n_tfs_perturbed": 1123,
+  "norm": "core",
+  "norm_obs_column": "core_scale_factor",
+  "n_cells_excluded_no_factor": 0,
+  "sha256": {
+    "units.tsv": "42322dac48a30cc68cc41a0ecb78e7677f1130658f610c20cd5df650c418a38f",
+    "responders.tsv": "9e88f6a7442b38a0bb84f75a69786f227aeebf1e0e5c1a1fa4dfff7b5d88ce19"
+  },
+  "seconds": 97.0
+}

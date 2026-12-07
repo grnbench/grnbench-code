@@ -1,0 +1,23 @@
+{
+ "arm": "on",
+ "genes_in_db": 1054,
+ "genes_total": 1129,
+ "m_pearson_motif_auto_auprc_ratio": 1.8301547371307643,
+ "m_pearson_motif_auto_epr": 2.8255548203814542,
+ "m_pearson_motif_baseline_auprc_ratio": 1.6310865615126207,
+ "m_pearson_motif_baseline_epr": 2.4676765501488154,
+ "m_pearson_signed_auto_auprc_ratio": 1.8485319166002132,
+ "m_pearson_signed_auto_epr": 3.896291383894426,
+ "m_pearson_signed_baseline_auprc_ratio": 1.5114219883068238,
+ "m_pearson_signed_baseline_epr": 2.592622198257616,
+ "n_blocked": 0,
+ "n_eval": 13459,
+ "n_eval_in": 13459,
+ "n_eval_renamed": 2,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "snapshot_sha256": {
+  "hgnc_complete_set.txt": "d93ce6b22d01dc1e1ded28857246951d605ead47ed17ef973ad1142b1d13bed0"
+ },
+ "task": "cxg__10x-3-v3__homo-sapiens__liver__ef0d813e"
+}

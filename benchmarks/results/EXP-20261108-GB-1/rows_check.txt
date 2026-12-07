@@ -1,0 +1,13 @@
+rows per tree: {'main': 293, 'new': 293}
+main grnbench_file: {'~/grnbench-b1-before/src/grnbench/__init__.py': 293}
+main src: {'~/grnbench-b1-before/src': 293}
+main code_commit: {'f0eb9ba8b98bcffc45f30869f25aeb74438bc234': 293}
+main status: {'ok': 293}
+new grnbench_file: {'~/grnbench-b1-after/src/grnbench/__init__.py': 293}
+new src: {'~/grnbench-b1-after/src': 293}
+new code_commit: {'fccd624986591787ec5cc18849b596b15f1a1a82': 293}
+new status: {'ok': 293}
+datasets whose facts differ between the trees: 0; whose plans differ: 0
+datasets present in more than one root: 23 {('lm1repro', 'lm2repro'): 20, ('pool_exploratory', 'pool_pilot'): 3}
+main: shared datasets whose plans or facts differ between roots: 0 of 23
+new: shared datasets whose plans or facts differ between roots: 0 of 23

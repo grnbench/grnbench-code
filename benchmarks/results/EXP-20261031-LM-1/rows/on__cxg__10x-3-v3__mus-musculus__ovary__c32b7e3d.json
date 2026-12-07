@@ -1,0 +1,24 @@
+{
+ "arm": "on",
+ "genes_in_db": 1043,
+ "genes_total": 1134,
+ "m_pearson_motif_auto_auprc_ratio": 1.7655243511613259,
+ "m_pearson_motif_auto_epr": 2.8447030163883245,
+ "m_pearson_motif_baseline_auprc_ratio": 1.7655243511613259,
+ "m_pearson_motif_baseline_epr": 2.8447030163883245,
+ "m_pearson_signed_auto_auprc_ratio": 1.7983363722663204,
+ "m_pearson_signed_auto_epr": 2.9998686354640514,
+ "m_pearson_signed_baseline_auprc_ratio": 1.7983363722663204,
+ "m_pearson_signed_baseline_epr": 2.9998686354640514,
+ "n_blocked": 0,
+ "n_eval": 11807,
+ "n_eval_in": 11807,
+ "n_eval_renamed": 8,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "snapshot_sha256": {
+  "MRK_ENSEMBL.rpt": "1c8ee6e696bc30dbe3eea7d73e58a1fe9c6ec38674db8ddf2f762babcae096eb",
+  "MRK_List1.rpt": "eb3533f2cd093d47fc554f7dd8cd7c3d462e361fbe7e60e1c96beefdb4df1f8a"
+ },
+ "task": "cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d"
+}

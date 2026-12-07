@@ -1,0 +1,2093 @@
+{
+ "counts": {
+  "empty_pairs": 0,
+  "missing_lists": 2,
+  "short_lists": 31,
+  "tie_lists": 308
+ },
+ "empty_pairs": [],
+ "missing_lists": [
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  }
+ ],
+ "short_lists": [
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 884,
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 894,
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 226,
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 226,
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 40,
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 40,
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 510,
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 643,
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 573,
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 760,
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 777,
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 777,
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 240,
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 240,
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 228,
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 228,
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 375,
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__1398f3a9"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 375,
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__1398f3a9"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 202,
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 202,
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 485,
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 485,
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 866,
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 866,
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 998,
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 998,
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 322,
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 210,
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 840,
+   "unit": "10x-multiome__homo-sapiens__brain__5662e542"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 846,
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "n_edges": 902,
+   "unit": "smart-seq2__mus-musculus__diaphragm__cbd62079"
+  }
+ ],
+ "tie_lists": [
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "spearman_signed",
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "bicor",
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__breast__44941fdb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__duodenum__ee195b7d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__duodenum__ee195b7d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__duodenum__ee195b7d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__duodenum__ee195b7d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__duodenum__ee195b7d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__duodenum__ee195b7d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "wgcna_tom",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "wgcna_tom",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "10x-3-v2__homo-sapiens__kidney__4c6f9f26"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__kidney__4c6f9f26"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__kidney__4c6f9f26"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__kidney__4c6f9f26"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__kidney__4c6f9f26"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "spearman_signed",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "propr_rho",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "propr_rho",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "community",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "community",
+   "unit": "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v2__mus-musculus__spinal-cord__8ef59750"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "10x-3-v3__homo-sapiens__chest-wall__743473de"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__homo-sapiens__chest-wall__743473de"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__chest-wall__743473de"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__chest-wall__743473de"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "10x-3-v3__homo-sapiens__chest-wall__743473de"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__homo-sapiens__chest-wall__743473de"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__chest-wall__743473de"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__chest-wall__743473de"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "pearson_signed",
+   "unit": "10x-3-v3__homo-sapiens__colon__4269074c"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v3__homo-sapiens__colon__4269074c"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__colon__4269074c"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion_motif",
+   "unit": "10x-3-v3__homo-sapiens__colon__4269074c"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__colon__4269074c"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v3__homo-sapiens__colon__4269074c"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__colon__4269074c"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__colon__4269074c"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "spearman_signed",
+   "unit": "10x-3-v3__homo-sapiens__liver__ef0d813e"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "pearson_signed",
+   "unit": "10x-3-v3__homo-sapiens__liver__ef0d813e"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__homo-sapiens__liver__ef0d813e"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__liver__ef0d813e"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__liver__ef0d813e"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__liver__ef0d813e"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__liver__ef0d813e"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "mutual_info",
+   "unit": "10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "pearson_signed",
+   "unit": "10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__prostate-gland__20de8570"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__homo-sapiens__prostate-gland__20de8570"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__prostate-gland__20de8570"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "10x-3-v3__homo-sapiens__prostate-gland__20de8570"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__prostate-gland__20de8570"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__homo-sapiens__prostate-gland__20de8570"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__prostate-gland__20de8570"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__b25f3834"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__b25f3834"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__b25f3834"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__b25f3834"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__b25f3834"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__b25f3834"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "mutual_info",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "propr_rho",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "mutual_info",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "propr_rho",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__retina__d95ab381"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__homo-sapiens__telencephalon__6fc37633"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__telencephalon__6fc37633"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__telencephalon__6fc37633"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__homo-sapiens__telencephalon__6fc37633"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__homo-sapiens__telencephalon__6fc37633"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__homo-sapiens__telencephalon__6fc37633"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__1398f3a9"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__1398f3a9"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__1398f3a9"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__1398f3a9"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__1398f3a9"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__1398f3a9"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__389b1fd4"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "bicor",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "bicor",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "mutual_info",
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "mutual_info",
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__ovary__c32b7e3d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__mus-musculus__ovary__c32b7e3d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__ovary__c32b7e3d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__ovary__c32b7e3d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-3-v3__mus-musculus__ovary__c32b7e3d"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__ovary__c32b7e3d"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "10x-5-v1__homo-sapiens__lung__62315937"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-5-v1__homo-sapiens__lung__62315937"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "10x-5-v1__homo-sapiens__lung__62315937"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-5-v1__homo-sapiens__lung__62315937"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "mutual_info",
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "mutual_info",
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-5-v1__homo-sapiens__lung__7b3368a5"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion_motif",
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion_motif",
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-multiome__homo-sapiens__brain__00f15b43"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-multiome__homo-sapiens__brain__5662e542"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-multiome__homo-sapiens__brain__5662e542"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-multiome__homo-sapiens__brain__5662e542"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "wgcna_tom",
+   "unit": "10x-multiome__homo-sapiens__brain__5662e542"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-multiome__homo-sapiens__brain__5662e542"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-multiome__homo-sapiens__brain__5662e542"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-multiome__homo-sapiens__brain__5662e542"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion_motif",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "propr_rho",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne_dpi",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-multiome__homo-sapiens__brain__bdc7e498"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "10x-multiome__homo-sapiens__cranial-neural-crest__805832dc"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-multiome__homo-sapiens__cranial-neural-crest__805832dc"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-multiome__homo-sapiens__cranial-neural-crest__805832dc"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "clr",
+   "unit": "10x-multiome__homo-sapiens__cranial-neural-crest__805832dc"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "10x-multiome__homo-sapiens__cranial-neural-crest__805832dc"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "propr_rho",
+   "unit": "10x-multiome__homo-sapiens__cranial-neural-crest__805832dc"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "10x-multiome__homo-sapiens__cranial-neural-crest__805832dc"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "mutual_info",
+   "unit": "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "spearman_signed",
+   "unit": "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "cel-seq2__homo-sapiens__pancreas__b07e5164"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "cel-seq2__homo-sapiens__pancreas__b07e5164"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "cel-seq2__homo-sapiens__pancreas__b07e5164"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "cel-seq2__homo-sapiens__pancreas__b07e5164"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "cel-seq2__homo-sapiens__pancreas__b07e5164"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "cel-seq2__homo-sapiens__pancreas__b07e5164"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__341a0702"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__341a0702"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__341a0702"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__341a0702"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__341a0702"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__341a0702"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "bicor",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "propr_rho",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "bicor",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "propr_rho",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "smart-seq2__homo-sapiens__cerebral-cortex__774c18c5"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "smart-seq2__homo-sapiens__cerebral-cortex__774c18c5"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "smart-seq2__homo-sapiens__cerebral-cortex__774c18c5"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "smart-seq2__homo-sapiens__cerebral-cortex__774c18c5"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "clr",
+   "unit": "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "clr",
+   "unit": "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "smart-seq2__mus-musculus__diaphragm__cbd62079"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "ppcor",
+   "unit": "smart-seq2__mus-musculus__diaphragm__cbd62079"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "smart-seq2__mus-musculus__diaphragm__cbd62079"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "smart-seq2__mus-musculus__diaphragm__cbd62079"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "smart-seq2__mus-musculus__diaphragm__cbd62079"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "smart-seq2__mus-musculus__kidney__524179b0"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "smart-seq2__mus-musculus__kidney__524179b0"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "smart-seq2__mus-musculus__kidney__524179b0"
+  },
+  {
+   "arm": "auto",
+   "context": 0,
+   "method": "tigress",
+   "unit": "smart-seq2__mus-musculus__kidney__524179b0"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "aracne3",
+   "unit": "smart-seq2__mus-musculus__kidney__524179b0"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "regdiffusion",
+   "unit": "smart-seq2__mus-musculus__kidney__524179b0"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "motif_prior",
+   "unit": "smart-seq2__mus-musculus__kidney__524179b0"
+  },
+  {
+   "arm": "baseline",
+   "context": 0,
+   "method": "tigress",
+   "unit": "smart-seq2__mus-musculus__kidney__524179b0"
+  }
+ ],
+ "top": 1000
+}

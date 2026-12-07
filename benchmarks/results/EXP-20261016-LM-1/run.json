@@ -1,0 +1,18 @@
+{
+ "experiment": "EXP-20261016-LM-1",
+ "code_commit": "881175ce804bcdbdeeec0edd0eacc6425ecf98b4",
+ "snapshot_sha256": "160d43587a79c7f0bbcccaa08be0d6ff814cfa7b40289bbba1db8b4af7fe6a59",
+ "models": [
+  "pearson_signed",
+  "pearson_motif",
+  "pearson_motif_genetf",
+  "grnboost2",
+  "grnboost2_motif",
+  "grnboost2_motif_genetf",
+  "regdiffusion",
+  "regdiffusion_motif",
+  "regdiffusion_motif_genetf"
+ ],
+ "perms": 10000,
+ "norm": "core"
+}

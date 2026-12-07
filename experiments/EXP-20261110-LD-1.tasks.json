@@ -1,0 +1,15 @@
+[
+  {
+    "id": "cxg__10x-multiome__homo-sapiens__brain__0b024b1e__doublets_20",
+    "dataset": "cxg__10x-multiome__homo-sapiens__brain__0b024b1e",
+    "condition": "doublets_20",
+    "path": "~/projects/grnbench/grnbench_pool200/exploratory/cellxgene/10x-multiome/homo-sapiens/brain__0b024b1e/data.h5ad",
+    "truth": {
+      "assay": "10x multiome",
+      "technology": "umi",
+      "organism": "human",
+      "tissue": "brain"
+    },
+    "seed": 0
+  }
+]

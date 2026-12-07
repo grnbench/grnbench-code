@@ -1,0 +1,18 @@
+{
+ "arm": "null",
+ "genes_in_db": 966,
+ "genes_total": 1121,
+ "m_pearson_motif_auto_auprc_ratio": 1.2851057203132437,
+ "m_pearson_motif_auto_epr": 1.3368300828405788,
+ "m_pearson_motif_baseline_auprc_ratio": 1.2851057203132437,
+ "m_pearson_motif_baseline_epr": 1.3368300828405788,
+ "m_pearson_signed_auto_auprc_ratio": 1.0479764500182704,
+ "m_pearson_signed_auto_epr": 1.1697263224855066,
+ "m_pearson_signed_baseline_auprc_ratio": 1.0479764500182704,
+ "m_pearson_signed_baseline_epr": 1.1697263224855066,
+ "n_eval": 13469,
+ "n_eval_in": 13469,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+}

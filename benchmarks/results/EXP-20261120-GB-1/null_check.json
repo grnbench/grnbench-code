@@ -1,0 +1,114 @@
+[
+ {
+  "check": "V1",
+  "family": "beeline_curated",
+  "draws": 600,
+  "median_ratio": 0.9821691069884533,
+  "median_auroc": 0.5008130081300813,
+  "in_bands": true
+ },
+ {
+  "check": "V1",
+  "family": "beeline_synthetic",
+  "draws": 3600,
+  "median_ratio": 0.9286236733372686,
+  "median_auroc": 0.4951442901234568,
+  "in_bands": true
+ },
+ {
+  "check": "V1",
+  "family": "sergio",
+  "draws": 600,
+  "median_ratio": 0.985226452400821,
+  "median_auroc": 0.5005457242893808,
+  "in_bands": true
+ },
+ {
+  "check": "V1",
+  "family": "sergio_stability",
+  "draws": 240,
+  "median_ratio": 0.983363325618265,
+  "median_auroc": 0.4980157868755718,
+  "in_bands": true
+ },
+ {
+  "check": "V1",
+  "family": "sergio_tflist",
+  "draws": 600,
+  "median_ratio": 0.9919810093636845,
+  "median_auroc": 0.4992717437567855,
+  "in_bands": true
+ },
+ {
+  "check": "V2",
+  "family": "beeline_curated",
+  "draws": 3000,
+  "median_ratio": 0.9597981793587906,
+  "median_auroc": 0.5050505050505051,
+  "in_bands": true
+ },
+ {
+  "check": "V2",
+  "family": "beeline_synthetic",
+  "draws": 18000,
+  "median_ratio": 0.8616791341596839,
+  "median_auroc": 0.48639455782312924,
+  "in_bands": true
+ },
+ {
+  "check": "V2",
+  "family": "sergio",
+  "draws": 2500,
+  "median_ratio": 1.0126248365387844,
+  "median_auroc": 0.4823330602212208,
+  "in_bands": true
+ },
+ {
+  "check": "V2",
+  "family": "sergio_stability",
+  "draws": 1200,
+  "median_ratio": 0.903277856322827,
+  "median_auroc": 0.37638731912142875,
+  "in_bands": false
+ },
+ {
+  "check": "V2",
+  "family": "sergio_tflist",
+  "draws": 2500,
+  "median_ratio": 1.0048517873446077,
+  "median_auroc": 0.504438715372238,
+  "in_bands": true
+ },
+ {
+  "check": "V2b",
+  "family": "beeline_curated",
+  "draws": 3000,
+  "median_ratio": 0.9597981793587906,
+  "median_auroc": 0.5050505050505051,
+  "in_bands": true
+ },
+ {
+  "check": "V2b",
+  "family": "beeline_synthetic",
+  "draws": 18000,
+  "median_ratio": 0.9055184325622805,
+  "median_auroc": 0.5,
+  "in_bands": true
+ },
+ {
+  "check": "V2b",
+  "family": "sergio",
+  "draws": 2500,
+  "median_ratio": 0.9972062028320868,
+  "median_auroc": 0.5042570975925045,
+  "in_bands": true
+ },
+ {
+  "check": "V2b",
+  "family": "sergio_stability",
+  "draws": 1200,
+  "median_ratio": 0.9911030279897272,
+  "median_auroc": 0.5034516662815656,
+  "in_bands": true
+ }
+]

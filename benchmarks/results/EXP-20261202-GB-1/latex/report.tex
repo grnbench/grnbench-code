@@ -1,0 +1,1531 @@
+\documentclass{article}
+\usepackage{fullpage,booktabs,graphicx,hyperref,float,array}
+\input{values.tex}
+\title{EXP-20261202-GB-1: Confirmatory - for every pair of the 28 built-in inference methods, does one recover the CollecTRI evaluation half better than the other, on the 40 datasets of sets A and B?}
+\author{grnbench report generated from EXP-20261202-GB-1}
+\date{}
+\begin{document}
+\maketitle
+\section*{Status}
+Experiment EXP-20261202-GB-1, type: confirmatory. Record status: registered (not run). Reproduced by: -.
+\section{Configuration summary}
+\input{tables/configuration.tex}
+\section{Pipeline diagnostics}
+Portable diagnostics unavailable: no valid diagnostics.json was supplied (the run may predate schema v1 or diagnostics generation may have failed).
+
+\section{Methods}
+\begin{description}
+\item[type] confirmatory (pre-registration = the commit that adds this file, pushed before any run on sets A and B)
+\item[hypothesis (directional family)] for every pair of the 28 methods below, one method recovers the CollecTRI evaluation half better than the other. Each direction ("A > B", "B > A") is its own hypothesis. these 28 plus random\_baseline): the 17 default (spearman\_signed, pearson\_signed, mutual\_info, clr, aracne3, ppcor, lasso, random\_forest, genie3, grnboost2, regdiffusion, motif\_prior, pearson\_motif, grnboost2\_motif, regdiffusion\_motif, pearson\_cistarget, grnboost2\_cistarget) and the 11 extra (bicor, wgcna\_tom, propr\_rho, aracne\_dpi, mrnet, tigress, bbsr, pcnet, extra\_trees, gradient\_boosting, community; reimplementations checked on simulated networks only, docs/models\_catalog.md). random\_baseline is scored by the runner as the negative control (D-037, nc\_ columns); it is not in any family. Runner settings as the code fixes them: at most 150 regulators (the TFs with the most reference targets), at most 3,000 cells per context, arms baseline and auto.
+\item[primary endpoint] AUPRC ratio (AUPRC / prevalence; 1 = random) on the CollecTRI evaluation half, **baseline pipeline arm**, mean over contexts within a dataset (real\_bench.score\_models). Reason for the baseline arm: the baseline pipeline is fixed, whereas the auto arm picks the pipeline on the selection half with Pearson, Spearman and CLR as proxies, which could favour those methods.
+\item[unit of analysis] dataset, n = 40 planned (20 of set A, 20 of set B). Analysed n is printed by the script (see the completeness rule below). Never edges, cells, TFs or contexts.
+\item[datasets] set A = experiments/EXP-20260925-LM-2.datasets.tsv, set B = experiments/EXP-20261002-LM-1.datasets.tsv, with the sha256 registered in experiments/datasets.tsv; snapshot manifest experiments/EXP-20261202-GB-1.snapshot.tsv (D-020; 88 rows: data.h5ad and truth.json of the 40 datasets, the two CollecTRI snapshots, the four cisTarget .feather files and the two .tbl files). Reference: the registered CollecTRI snapshot.
+\item[exclusion rules (decided now)] (a) a dataset whose download fails or whose sha256 differs from the snapshot is reported missing, never replaced (truth.json differing only in line endings is accepted, ok-eol); (b) fewer than 50 reference edges among the genes (MIN\_REFERENCE\_EDGES): the dataset is not scored; (c) a method that errors on a dataset is recorded in that dataset's row (m\_<method>\_<arm>\_error; the scores of a context where it failed are not finite, and the dataset's score is the mean over the contexts where it worked, so a method has no score on a dataset only when it failed in every context). Because compare\_units refuses a table with a missing score (see "what the tool does"), the table script applies this rule, fixed now and not chosen after seeing results. Order: the dataset-level exclusions (a), (b) and (e) come first. The per-method count then runs over the datasets that have a scored result row (N\_scored, at most 40). A dataset with no row, or a row whose status is an error status (not completed), is listed missing (rule (e)). Unscored, per family (C1): a dataset on which no listed method has a finite score on the arm and metric of the family (for example the pipeline refused it on that arm, or there were fewer than 50 reference edges) is listed unscored for that family and is not in N\_scored: it is a dataset-level outcome, not 28 method failures. A method with no finite score on more than 10\% of N\_scored (more than 4 when N\_scored = 40), on the arm and metric of the family, is left out of that family and listed with the reason (a method absent from the rows counts as no finite score everywhere). Then every dataset on which any remaining method has no finite score is left out of that family (complete cases) and listed with the methods that caused it. The 10\% cap limits how many datasets one kept method can remove; several methods failing on different datasets can remove more, and the number removed is reported with every family, together with the numbers of datasets and methods kept. If fewer than 3 datasets or fewer than 2 methods remain, the family is not tested; (d) sizing, availability and budget (fixed now; it uses only step-1 measurements, never a score of sets A or B). Step 1 uses two approved CELLxGENE datasets of the engine set already on the cluster under \textasciitilde{}/grnbench\_data that are **not** in sets A or B, the ones whose file sizes are nearest to 15 MB and 50 MB (their names are added as a dated note before step 1). No dataset of sets A or B is scored before the main run. Step 1 runs each of the 28 methods alone: one real\_bench.py run per method and sizing dataset, both arms, with --keep-artifacts (as in the main run, so the timing includes what the main run does), under a limit of 4 h 30 min per run, 8 runs at a time, one thread each, fastest methods first (the order is a guess that only affects scheduling). - Too slow: a method whose run hits the limit, or whose m\_<method>\_<arm>\_seconds is above 2 h on either dataset and arm, is not run in the main job: listed as "not run at default settings: too slow" with the measured time or "over the limit", and it leaves the family (the family then has fewer than 378 pairs, which the report states). - Availability: a method with no finite AUPRC ratio on a sizing dataset and arm is investigated before the main job. A cause in the environment (package, binary, cisTarget files) is fixed and that method's sizing repeated. A code defect is fixed in a commit named in a dated note, with its test, and that method's sizing repeated. A method that still has no finite score because of the data stays in; rule (c) handles it. Sizing scores are not results and decide nothing else. - Budget: the main run has at most two 24 h jobs of 8 dataset workers (384 worker-hours), and a dataset cut by the wall time restarts from zero, so one dataset must fit in 24 h. On the larger sizing dataset (more cells, n\_cells\_in of the row): t(m) = seconds of method m over both arms (the sum of m\_<m>\_baseline\_seconds and m\_<m>\_auto\_seconds); the whole-task seconds are the row field seconds (real\_bench.run\_real\_task, rounded to 0.1 s, screening and cleaning included); P = the median over the completed rows that carry the method's seconds of (seconds minus standalone seconds of that method); T = P + the sum of t(m) over the methods kept. Combined methods (C2): in a joint run real\_bench.score\_models computes a base method's network once per context (cache[base]) and reuses it for its \_motif and \_cistarget forms; the base's seconds are charged to the first method in the list that needs it, and in the MODELS order of step 2 every base comes before its combined forms, so in the main run the seconds of a combined method exclude its base's inference. Rule: for the budget, a combined method's t is its standalone seconds minus its base's standalone seconds (not below zero); the 2 h rule still uses the standalone seconds; when a base leaves the run (too slow or budget), its combined forms leave with it (they would otherwise pay for the base again). The base of each method is taken from the runner's own \_split\_combined. Methods are removed slowest first (largest t(m)) until T is at most 4 h (40 x 4 h = 160 worker-hours, inside one job's 192; the distance to 24 h is the margin for datasets with more contexts). Removed methods are listed like the too-slow ones, with their time. - Sizing job rules (C4): each run is pinned to one CPU of the allocation; a run is not started when it could not reach its limit before the job's wall time (it is left to the resubmission); exit status 137 at or after the limit counts as over the limit, 137 before the limit is a killed run (memory) and goes to the availability check; a method without a run status and a row on both sizing datasets cannot enter MODELS (the decision script exits non-zero and names it); to repeat a method's sizing its folder is deleted, and the last line of runs.tsv per method and dataset is the one that counts. - Runtime measure (C3): the step-1 seconds (one method at a time, each run pinned to one CPU) are reported as a descriptive runtime measure on the two sizing datasets; step-1 scores are still not results. Main-run seconds are reported "as run": 8 dataset workers share 8 CPUs, and some methods start as many threads as the node has cores (tree\_methods.\_thread\_budget uses os.cpu\_count(); the forests use n\_jobs=-1), so they depend on what else is running. - The decision is produced by a committed script (benchmarks/results/EXP-20261202-GB-1/sizing\_decision.py) from the sizing rows and the per-run status, and written as a dated note before the main job. The family shrinks accordingly and the report states its size; (e) a dataset still unfinished after the job and one resubmission of the same commit is reported missing; (f) no other exclusion, no outlier removal.
+\item[comparison family] \relax **all pairs among the 28 methods** = 378 pairs, both directions = 756 directed hypotheses, for each of the four endpoint families (primary: AUPRC ratio, baseline arm). The family shrinks only by rule (c) or (d), and the realised size is printed. random\_baseline and the code's declared pairs (grnbench.declared\_pairs, which real\_bench.py report prints for the models run) are **not** this experiment's family: those pairs repeat questions that confirmatory experiments already answered on these datasets, and their per-pair Holm is a different, smaller family.
+\item[test] paired t over datasets, Holm over the whole family, alpha 0.05, with the existing tool grnbench compare (grnbench.eval.comparison.compare\_units), run on a long table unit,method,score (unit = dataset) that a small script committed with the results builds from the rows, one table per endpoint family. What the tool does, read from src/grnbench/eval/comparison.py and src/grnbench/cli\_compare.py on 2026-12-02: - it tests **every pair** of the methods in the table (combinations of the columns), and for each pair the mean paired difference with a Student t test in both directions (one-sided p each way); - **Holm is applied once, over all 2 x pairs directed hypotheses of the table** (756 for 28 methods), not per pair and not per method; an adjusted p below alpha gives the winner of that pair, otherwise "unresolved" (not equivalence); - the interval is the Bonferroni simultaneous one over those pairs (t quantile 1 - alpha / (2 x pairs)): wider than a per-pair 95\% interval, and a Holm-supported pair can have an interval that contains zero (decisions are by Holm only); - a pair whose differences have zero variance is "zero\_variance\_unresolved" (p = 1, no interval); - **it does not delete pairwise**: scores\_from\_long raises an error on any missing unit/method score, duplicate unit/method row, and compare\_units raises on a non-finite score or fewer than 3 units. This is why rule (c) is applied by the table script, not by the tool: a dataset where one method has no score never enters the table. - it asserts nothing about independence: --assume-independent-units only records GB's assertion. Datasets are treated as independent units, which the 40 datasets of sets A and B are not entirely (several come from the same atlases and share tissues); the report says so. Command: grnbench compare <table.csv> --out <dir> --unit-description "one CELLxGENE dataset (mean over its contexts)" --assume-independent-units.
+\item[seeds] reference split seed 0 (screen.split\_reference), cell subsample seed 0 (at most 3,000 cells per context), scrublet seed 0, the methods' default seeds (RegDiffusion seed 0, 1,000 steps, CPU; GRNBoost2 seed 42), the negative control's seed of D-037.
+\item[code] the run commit is the one named in the dated note before each step (on branch gb/all-methods-pilot); it differs from the registration commit only by the analysis scripts, their tests, the sizing job file and dated notes. On the cluster the GIT\_COMMIT file written by hpc/hpc.sh sync, copied by the job into the results as CODE\_COMMIT. It must be clean.
+\item[environment] a cluster conda environment from requirements/lock-py311.txt plus regdiffusion 0.2.3 and CPU torch 2.14.0 (install line in the lock header); ARACNe3 built at 3d8791a (hpc/README.md), named by GRNBENCH\_ARACNE3\_BIN inside the job; GRNBENCH\_CISTARGET\_DIR pointing at the cisTarget files of the snapshot. The environment actually used, with its pip freeze differences from the lock, is in the dated note below and in benchmarks/results/EXP-20261202-GB-1/ENVIRONMENT.md. bash hpc/hpc.sh sync; temporary files \textasciitilde{}/gb\_tmp): - step 0, data (login node, downloads and copies only; done on 2026-12-02, see the dated note). The fetch script takes one list at a time: \$D already holds GB's references and cistarget folders, so they are not copied blindly. If the check reports a reference or cisTarget file missing or different, copy that file from \textasciitilde{}/grnbench\_pool200/refs/ and run the check again. The check must exit 0 before step 1. - step 1, sizing (rows kept apart under \$O/sizing/<method>/ds<i>/). S is a root that holds links to only the two sizing datasets (named in the dated note), and \$D/references is used: hpc/sizing\_bench.sbatch makes 56 runs (28 methods x 2 datasets, DRY\_RUN=1 prints them), each under timeout, 8 at a time, and appends each run's exit status and wall seconds to \$O/sizing/runs.tsv, also when the limit is hit. It is resumable: a run that finished or hit the limit is not repeated. In the worst case the 56 runs need more than one 24 h job (7 rounds of 8 runs at up to 4 h 30 min); the second job is the queued one that QOS stud allows. After step 1 the number of files written per dataset under \$O/sizing/*/ds*/artifacts is counted, scaled to 40 datasets, and compared with the free file count of the cluster home before step 2 (the home has a file-count quota). - step 2, the main job (after the dated sizing note; MODELS is the 28 names minus any listed "too slow", joined by + because --export splits on commas; the sbatch file turns MODELS into --models a,b,..., and KEEP\_ARTIFACTS=1 into --keep-artifacts, so both can be passed): (hpc.sh submit passes its arguments through ssh, so an unquoted \$HOME, \$O or \$D would expand on the laptop and the job would fail at cd; the submit lines are therefore one quoted string with \textbackslash{}\$HOME, as in docs/HPC.md. The python benchmarks/... lines of the steps are run on the cluster, with bash hpc/hpc.sh run "..." or in a session there. ENV\_NAME=grnbench-lm1repro because the sbatch default environment has no torch. In the step 2 MODELS, the 28 names minus those the dated sizing note removes, in the registered order.) The job is resumable: a dataset with a result file is skipped, so the one resubmission of rule (e) runs only what is missing. hpc.sh submit runs sbatch in the remote repo directory; JOBS=8 runs eight dataset workers, one thread each. - step 3, reports and tests: build\_tables.py, edge\_jaccard.py and sizing\_decision.py are committed before step 1 with their tests (a dated note names the commit) and are kept unchanged with the results.
+\item[data] -
+\item[machine] Bocconi HPC, QOS stud (1 running and 1 queued job, 8 CPUs, 24 h). **Dated note 2026-12-02: not launched.** GB's cluster home was over its file-count quota (writes refused) and sets A and B had to be fetched again (fetched later the same day, see the notes below). Memory and wall time of the main job are guesses until step 1; they change only whether the job finishes. **Dated note 2026-12-02:** build\_tables.py, edge\_jaccard.py, sizing\_decision.py (in benchmarks/results/EXP-20261202-GB-1/), their tests (tests/test\_exp\_20261202\_gb1\_tools.py, synthetic rows only) and the sizing job file hpc/sizing\_bench.sbatch were added after the registration and before any run, and rewritten in a second commit after two adversarial reviews (the rules of the third amendment); both commits are named on issue \#342, and only the later one is the version to run. No engine or runner code changed. The sizing job asks for 64 GB and 8 CPUs (a guess). **Dated notes 2026-12-02** (facts measured on the cluster that day by an agent session run for GB; nothing was scored): - data: 40 of 40 datasets fetched into \textasciitilde{}/grnbench\_data\_gb1/cellxgene; data\_manifest.py --check ... --require-all exited 0 (ok = 68, ok-eol = 20, mismatch 0, unlisted 0, missing 0); nothing was copied from the pool references. - sizing datasets (neither is in set A or B by id, folder or file size): cel-seq2/homo-sapiens/left-main-bronchus\_\_03da97e9 (15.23 MB) and 10x-3-v2/mus-musculus/spinal-cord\_\_989a76f9 (47.46 MB). File sizes of the 40 fetched data.h5ad, MB: min 11.74, Q1 23.37, median 34.20, Q3 43.76, max 59.63. The sizing root \textasciitilde{}/grnbench\_data\_gb1\_sizing holds real folders with file-level links (the planner's glob does not follow folder links) and references as a link. - environment: conda env grnbench-lm1repro, Python 3.11.17; numpy, scipy, pandas, scikit-learn, scanpy, anndata and arboreto equal the lock; extra: torch 2.14.0+cpu, regdiffusion 0.2.3; missing from the env: loompy and its dependencies, hatchling, colorama (not needed by a run); different versions in certifi, msgpack, pillow, streamlit, tornado (interface libraries). The full list is benchmarks/results/EXP-20261202-GB-1/ENVIRONMENT.md. The env's own installed copy of grnbench points at another code copy; the job files set PYTHONPATH=\$REPO\_DIR/src, and import grnbench was checked to resolve to \textasciitilde{}/grnbench-gb1/src. All 29 methods report available with the ARACNe3 binary and the cisTarget folder set. **Dated notes 2026-12-03** (step 1 read back by an agent session run for GB; nothing was scored, and no sizing score is quoted here): - step 1 outcome: Slurm job 805547 ended COMPLETED, elapsed 03:18:00, exit 0:0. runs.tsv has 56 runs (28 methods x 2 sizing datasets), every one with exit status 0, none over the 4 h 30 min limit (16,200 s), none deferred or missing. Wall seconds per run run from 143 s to 10,070 s (GENIE3 on the second dataset); the next slowest is random\_forest at 1,179 s and gradient\_boosting at 1,240 s on the same dataset. The small files of the job (runs.tsv, real\_tasks.json, every row and RUN\_CONFIG.json, not the artifacts) were fetched and are committed under benchmarks/results/EXP-20261202-GB-1/sizing/, with the decision files; a scan of them found no /home/, student id, host name or personal path. The job's run.log files and the artifacts stay on the cluster under \textasciitilde{}/gb\_runs/EXP-20261202-GB-1/sizing/. - decision (rule (d)): sizing\_decision.py ran locally on the fetched copies (not on the cluster), exit 0. Larger sizing dataset (more cells, 4,526 vs 3,640): cxg\_\_10x-3-v2\_\_mus-musculus\_\_spinal-cord\_\_989a76f9. P = 131.4 s, T = 10,616.0 s (2.95 h) before and after, budget 4 h. Not run at default settings: too slow: none (the largest per-arm time is GENIE3's, below the 2 h line). Removed for the budget: none. Availability list: none. Kept: 28 of 28, so the family stays at 378 pairs, 756 directed hypotheses per endpoint family. MODELS=spearman\_signed+pearson\_signed+mutual\_info+clr+aracne3+ppcor+lasso+random\_forest+genie3+grnboost2+regdiffusion+motif\_prior+pearson\_motif+grnboost2\_motif+regdiffusion\_motif+pearson\_cistarget+grnboost2\_cistarget+bicor+wgcna\_tom+propr\_rho+aracne\_dpi+mrnet+tigress+bbsr+pcnet+extra\_trees+gradient\_boosting+community (the registered order, all 28). GENIE3 alone is 7,262 s of the 10,616 s (68\%). Seen, not part of the rule: the other sizing dataset (3,640 cells, 14,339 genes) was slower for the methods: the sum of the per-method seconds is 14,896 s there against 11,197 s on the larger one, before netting the combined methods, so a main-run dataset that behaves like it would put T near 4 h; the rule names the larger dataset by cells and was applied as written. - availability: all 56 rows have a finite AUPRC ratio on both arms and no m\_<method>\_<arm>\_error text, read from the fetched rows by a separate check of this session; nothing to investigate, no environment fix, no code fix and no repeated sizing. - files and space for step 2 (myquota, 2026-12-03: space 119.93 GiB of 200.00 GiB, files 393.70k of 0.50M, so about 106k files and 80 GiB free). Step 1 wrote 252 files under artifacts per sizing dataset (9 per run: 3 per dataset, plus per arm one edge file, processed.h5ad and context.json), 504 in all, in 112 processed.h5ad of 1.26 MB (first dataset) and 1.95 MB (second), 180 MB together; the largest edge file is 0.28 MB. Each sizing dataset had one context. The 40 datasets of sets A and B have one context on the baseline arm each and 1, 3 or 4 on the auto arm (50 in all), read from the committed rows of EXP-20260925-LM-2 and EXP-20261002-LM-1. One run per dataset with all 28 methods writes 3 files per dataset, and per context and arm one processed.h5ad, one context.json and 28 edge files (30): 120 + 30 x (40 + 50) = about 2,820 files, and about 90 context-arms x (2 MB + 28 x 0.28 MB) = under 1 GB. That is 2.7\% of the free file count and about 1\% of the free space: no quota risk for step 2. - At GB's request a preview of edge-list similarity (Jaccard) and of running times on the two sizing datasets is being made: descriptive, on datasets outside sets A and B, not a result and not part of any family.
+\item[models scored] aracne3, aracne\_dpi, bbsr, bicor, clr, community, extra\_trees, genie3, gradient\_boosting, grnboost2, grnboost2\_cistarget, grnboost2\_motif, lasso, motif\_prior, mrnet, mutual\_info, pcnet, pearson\_cistarget, pearson\_motif, pearson\_signed, ppcor, propr\_rho, random\_forest, regdiffusion, regdiffusion\_motif, spearman\_signed, tigress, wgcna\_tom
+\end{description}
+
+\section{Results}
+\subsection{Primary comparison}
+\paragraph{Pre-registered primary hypothesis.} pearson\_motif $>$ pearson\_signed on AUPRC ratio, baseline pipeline. Mean paired difference \gbDiffAuprcRatioBaselinePearsonMotifVsPearsonSigned{} (95\% interval per pair, not adjusted for multiplicity, \gbCiLowAuprcRatioBaselinePearsonMotifVsPearsonSigned{} to \gbCiHighAuprcRatioBaselinePearsonMotifVsPearsonSigned{}), n = \gbNAuprcRatioBaselinePearsonMotifVsPearsonSigned{} datasets, paired t, Holm over \gbFamilyAuprcRatioBaseline{} directed hypotheses: $p_{\mathrm{Holm}}$ = \gbPHolmAuprcRatioBaselinePearsonMotifVsPearsonSigned{}. Verdict by the rule fixed in the record: \textbf{supported}.
+
+\subsection{Performance per model, across datasets}
+\input{tables/models.tex}
+\subsection{Performance per dataset}
+\input{tables/per_dataset.tex}
+\subsection{Comparative summary: declared comparisons}
+\input{tables/comparisons_auprc_ratio_auto.tex}
+\input{tables/comparisons_auprc_ratio_baseline.tex}
+\input{tables/comparisons_epr_auto.tex}
+\input{tables/comparisons_epr_baseline.tex}
+\section{Visualizations and explainability}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__breast__44941fdb.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__colon__4269074c.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__retina__d95ab381.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-5-v1__homo-sapiens__lung__62315937.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-multiome__homo-sapiens__brain__00f15b43.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-multiome__homo-sapiens__brain__5662e542.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-multiome__homo-sapiens__brain__bdc7e498.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__smart-seq2__mus-musculus__kidney__524179b0.png}
+\caption{- (n = 20000 edges) - built from aracne\_dpi.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__breast__44941fdb.png}
+\caption{- (n = 2276 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f.png}
+\caption{- (n = 4620 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d.png}
+\caption{- (n = 5200 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002.png}
+\caption{- (n = 5500 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649.png}
+\caption{- (n = 8168 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26.png}
+\caption{- (n = 2576 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d.png}
+\caption{- (n = 1295 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb.png}
+\caption{- (n = 2113 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b.png}
+\caption{- (n = 7506 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf.png}
+\caption{- (n = 5970 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750.png}
+\caption{- (n = 5178 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de.png}
+\caption{- (n = 935 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__colon__4269074c.png}
+\caption{- (n = 2199 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e.png}
+\caption{- (n = 1203 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6.png}
+\caption{- (n = 1705 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570.png}
+\caption{- (n = 1096 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834.png}
+\caption{- (n = 1074 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9.png}
+\caption{- (n = 1324 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__retina__d95ab381.png}
+\caption{- (n = 1378 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633.png}
+\caption{- (n = 2988 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9.png}
+\caption{- (n = 1562 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4.png}
+\caption{- (n = 959 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721.png}
+\caption{- (n = 3509 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66.png}
+\caption{- (n = 7632 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d.png}
+\caption{- (n = 2029 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620.png}
+\caption{- (n = 4745 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-5-v1__homo-sapiens__lung__62315937.png}
+\caption{- (n = 4778 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5.png}
+\caption{- (n = 4138 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-multiome__homo-sapiens__brain__00f15b43.png}
+\caption{- (n = 7092 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-multiome__homo-sapiens__brain__5662e542.png}
+\caption{- (n = 5683 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-multiome__homo-sapiens__brain__bdc7e498.png}
+\caption{- (n = 4101 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc.png}
+\caption{- (n = 3294 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703.png}
+\caption{- (n = 2075 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164.png}
+\caption{- (n = 2126 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702.png}
+\caption{- (n = 636 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78.png}
+\caption{- (n = 1320 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5.png}
+\caption{- (n = 3589 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b.png}
+\caption{- (n = 2223 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079.png}
+\caption{- (n = 1858 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/embed_cxg__smart-seq2__mus-musculus__kidney__524179b0.png}
+\caption{- (n = 1833 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/lift_grnboost2_cistarget_vs_grnboost2.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (grnboost2\_cistarget vs grnboost2)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/lift_grnboost2_motif_vs_grnboost2.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (grnboost2\_motif vs grnboost2)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/lift_pearson_cistarget_vs_pearson_signed.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (pearson\_cistarget vs pearson\_signed)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/lift_pearson_motif_vs_pearson_signed.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (pearson\_motif vs pearson\_signed)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/lift_regdiffusion_motif_vs_regdiffusion.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (regdiffusion\_motif vs regdiffusion)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__breast__44941fdb_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__breast__44941fdb_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__breast__44941fdb_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__colon__4269074c_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__colon__4269074c_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__colon__4269074c_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__retina__d95ab381_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__retina__d95ab381_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__retina__d95ab381_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-5-v1__homo-sapiens__lung__62315937_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-5-v1__homo-sapiens__lung__62315937_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-5-v1__homo-sapiens__lung__62315937_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__00f15b43_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__00f15b43_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__00f15b43_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__5662e542_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__5662e542_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__5662e542_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__bdc7e498_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__bdc7e498_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__brain__bdc7e498_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__kidney__524179b0_grnboost2.png}
+\caption{- (n = shared TFs) - built from grnboost2.tsv.gz vs grnboost2\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__kidney__524179b0_pearson_signed.png}
+\caption{- (n = shared TFs) - built from pearson\_signed.tsv.gz vs pearson\_cistarget.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__smart-seq2__mus-musculus__kidney__524179b0_regdiffusion.png}
+\caption{- (n = shared TFs) - built from regdiffusion.tsv.gz vs regdiffusion\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__breast__44941fdb.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__colon__4269074c.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__retina__d95ab381.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-5-v1__homo-sapiens__lung__62315937.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-multiome__homo-sapiens__brain__00f15b43.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-multiome__homo-sapiens__brain__5662e542.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-multiome__homo-sapiens__brain__bdc7e498.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__smart-seq2__mus-musculus__kidney__524179b0.png}
+\caption{- (n = 60 edges) - built from grnboost2\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__breast__44941fdb.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_breast\_\_44941fdb/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_cortex-of-kidney\_\_2fc9c59f/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_duodenum\_\_ee195b7d/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_entorhinal-cortex\_\_06b91002/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_entorhinal-cortex\_\_f9ad5649/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_kidney\_\_4c6f9f26/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_peripheral-zone-of-prostate\_\_df287f8d/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_peripheral-zone-of-prostate\_\_ea426edb/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_superior-frontal-gyrus\_\_1492eb6b/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_superior-frontal-gyrus\_\_b94e3bdf/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v2\_\_mus-musculus\_\_spinal-cord\_\_8ef59750/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_chest-wall\_\_743473de/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__colon__4269074c.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_colon\_\_4269074c/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_liver\_\_ef0d813e/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_primary-motor-cortex\_\_9b686bb6/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_prostate-gland\_\_20de8570/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_respiratory-airway\_\_b25f3834/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_respiratory-airway\_\_eec804b9/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__retina__d95ab381.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_retina\_\_d95ab381/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_telencephalon\_\_6fc37633/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_autopod-skin\_\_1398f3a9/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_autopod-skin\_\_389b1fd4/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_autopod-skin\_\_5bc26721/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_epididymal-fat-pad\_\_e2529f66/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_ovary\_\_c32b7e3d/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_primary-motor-cortex\_\_4ec57620/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-5-v1__homo-sapiens__lung__62315937.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-5-v1\_\_homo-sapiens\_\_lung\_\_62315937/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-5-v1\_\_homo-sapiens\_\_lung\_\_7b3368a5/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-multiome__homo-sapiens__brain__00f15b43.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-multiome\_\_homo-sapiens\_\_brain\_\_00f15b43/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-multiome__homo-sapiens__brain__5662e542.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-multiome\_\_homo-sapiens\_\_brain\_\_5662e542/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-multiome__homo-sapiens__brain__bdc7e498.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-multiome\_\_homo-sapiens\_\_brain\_\_bdc7e498/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_10x-multiome\_\_homo-sapiens\_\_cranial-neural-crest\_\_805832dc/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_cel-seq2\_\_homo-sapiens\_\_bronchial-mucosa\_\_d2bc2703/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_cel-seq2\_\_homo-sapiens\_\_pancreas\_\_b07e5164/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_patch-seq\_\_mus-musculus\_\_primary-motor-cortex\_\_341a0702/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_patch-seq\_\_mus-musculus\_\_primary-motor-cortex\_\_bf6a5c78/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_smart-seq2\_\_homo-sapiens\_\_cerebral-cortex\_\_774c18c5/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_smart-seq2\_\_mus-musculus\_\_brown-adipose-tissue\_\_8f1bc86b/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_smart-seq2\_\_mus-musculus\_\_diaphragm\_\_cbd62079/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__smart-seq2__mus-musculus__kidney__524179b0.png}
+\caption{- (n = 20000 edges) - built from artifacts/cxg\_\_smart-seq2\_\_mus-musculus\_\_kidney\_\_524179b0/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__breast__44941fdb.png}
+\caption{- (n = 2276 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f.png}
+\caption{- (n = 4620 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d.png}
+\caption{- (n = 5200 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002.png}
+\caption{- (n = 5500 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649.png}
+\caption{- (n = 8168 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26.png}
+\caption{- (n = 2576 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d.png}
+\caption{- (n = 1295 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb.png}
+\caption{- (n = 2113 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b.png}
+\caption{- (n = 7506 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf.png}
+\caption{- (n = 5970 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750.png}
+\caption{- (n = 5178 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de.png}
+\caption{- (n = 935 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__colon__4269074c.png}
+\caption{- (n = 2199 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e.png}
+\caption{- (n = 1203 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6.png}
+\caption{- (n = 1705 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570.png}
+\caption{- (n = 1096 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834.png}
+\caption{- (n = 1074 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9.png}
+\caption{- (n = 1324 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__retina__d95ab381.png}
+\caption{- (n = 1378 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633.png}
+\caption{- (n = 2988 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9.png}
+\caption{- (n = 1562 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4.png}
+\caption{- (n = 959 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721.png}
+\caption{- (n = 3509 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66.png}
+\caption{- (n = 7632 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d.png}
+\caption{- (n = 2029 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620.png}
+\caption{- (n = 4745 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-5-v1__homo-sapiens__lung__62315937.png}
+\caption{- (n = 4778 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5.png}
+\caption{- (n = 4138 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-multiome__homo-sapiens__brain__00f15b43.png}
+\caption{- (n = 7092 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-multiome__homo-sapiens__brain__5662e542.png}
+\caption{- (n = 5683 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-multiome__homo-sapiens__brain__bdc7e498.png}
+\caption{- (n = 4101 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc.png}
+\caption{- (n = 3294 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703.png}
+\caption{- (n = 2075 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164.png}
+\caption{- (n = 2126 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702.png}
+\caption{- (n = 636 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78.png}
+\caption{- (n = 1320 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5.png}
+\caption{- (n = 3589 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b.png}
+\caption{- (n = 2223 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079.png}
+\caption{- (n = 1858 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/qc_cxg__smart-seq2__mus-musculus__kidney__524179b0.png}
+\caption{- (n = 1833 cells) - built from tasks.json (raw data)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/scores_auprc_ratio_auto.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (auto/auprc\_ratio)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/scores_auprc_ratio_baseline.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (baseline/auprc\_ratio)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/scores_epr_auto.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (auto/epr)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/scores_epr_baseline.png}
+\caption{- (n = 40 datasets) - built from rows/ .json (baseline/epr)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__breast__44941fdb.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_breast\_\_44941fdb/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_cortex-of-kidney\_\_2fc9c59f/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_duodenum\_\_ee195b7d/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_entorhinal-cortex\_\_06b91002/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_entorhinal-cortex\_\_f9ad5649/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_kidney\_\_4c6f9f26/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_peripheral-zone-of-prostate\_\_df287f8d/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_peripheral-zone-of-prostate\_\_ea426edb/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_superior-frontal-gyrus\_\_1492eb6b/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_homo-sapiens\_\_superior-frontal-gyrus\_\_b94e3bdf/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v2__mus-musculus__spinal-cord__8ef59750.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v2\_\_mus-musculus\_\_spinal-cord\_\_8ef59750/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__chest-wall__743473de.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_chest-wall\_\_743473de/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__colon__4269074c.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_colon\_\_4269074c/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__liver__ef0d813e.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_liver\_\_ef0d813e/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_primary-motor-cortex\_\_9b686bb6/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__prostate-gland__20de8570.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_prostate-gland\_\_20de8570/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__respiratory-airway__b25f3834.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_respiratory-airway\_\_b25f3834/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__respiratory-airway__eec804b9.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_respiratory-airway\_\_eec804b9/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__retina__d95ab381.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_retina\_\_d95ab381/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_homo-sapiens\_\_telencephalon\_\_6fc37633/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__mus-musculus__autopod-skin__1398f3a9.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_autopod-skin\_\_1398f3a9/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__mus-musculus__autopod-skin__389b1fd4.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_autopod-skin\_\_389b1fd4/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_autopod-skin\_\_5bc26721/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_epididymal-fat-pad\_\_e2529f66/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_ovary\_\_c32b7e3d/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-3-v3\_\_mus-musculus\_\_primary-motor-cortex\_\_4ec57620/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-5-v1__homo-sapiens__lung__62315937.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-5-v1\_\_homo-sapiens\_\_lung\_\_62315937/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-5-v1__homo-sapiens__lung__7b3368a5.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-5-v1\_\_homo-sapiens\_\_lung\_\_7b3368a5/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-multiome__homo-sapiens__brain__00f15b43.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-multiome\_\_homo-sapiens\_\_brain\_\_00f15b43/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-multiome__homo-sapiens__brain__5662e542.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-multiome\_\_homo-sapiens\_\_brain\_\_5662e542/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-multiome__homo-sapiens__brain__bdc7e498.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-multiome\_\_homo-sapiens\_\_brain\_\_bdc7e498/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-multiome__homo-sapiens__cranial-neural-crest__805832dc.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_10x-multiome\_\_homo-sapiens\_\_cranial-neural-crest\_\_805832dc/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_cel-seq2\_\_homo-sapiens\_\_bronchial-mucosa\_\_d2bc2703/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__cel-seq2__homo-sapiens__pancreas__b07e5164.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_cel-seq2\_\_homo-sapiens\_\_pancreas\_\_b07e5164/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__patch-seq__mus-musculus__primary-motor-cortex__341a0702.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_patch-seq\_\_mus-musculus\_\_primary-motor-cortex\_\_341a0702/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_patch-seq\_\_mus-musculus\_\_primary-motor-cortex\_\_bf6a5c78/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__smart-seq2__homo-sapiens__cerebral-cortex__774c18c5.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_smart-seq2\_\_homo-sapiens\_\_cerebral-cortex\_\_774c18c5/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_smart-seq2\_\_mus-musculus\_\_brown-adipose-tissue\_\_8f1bc86b/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__smart-seq2__mus-musculus__diaphragm__cbd62079.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_smart-seq2\_\_mus-musculus\_\_diaphragm\_\_cbd62079/auto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__smart-seq2__mus-musculus__kidney__524179b0.png}
+\caption{- (n = up to 30 TFs) - built from artifacts/cxg\_\_smart-seq2\_\_mus-musculus\_\_kidney\_\_524179b0/auto}
+\end{figure}
+
+\section{Limitations}
+\begin{itemize}
+\item Model error in 1 dataset(s): aracne3\_baseline.
+\item Model error in 1 dataset(s): aracne3\_auto.
+\end{itemize}
+
+\end{document}

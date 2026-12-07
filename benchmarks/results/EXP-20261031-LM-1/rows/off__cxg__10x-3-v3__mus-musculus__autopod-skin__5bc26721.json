@@ -1,0 +1,18 @@
+{
+ "arm": "off",
+ "genes_in_db": 795,
+ "genes_total": 1124,
+ "m_pearson_motif_auto_auprc_ratio": 2.1374218982722137,
+ "m_pearson_motif_auto_epr": 4.190341395086332,
+ "m_pearson_motif_baseline_auprc_ratio": 2.1374218982722137,
+ "m_pearson_motif_baseline_epr": 4.190341395086332,
+ "m_pearson_signed_auto_auprc_ratio": 1.8145362413445412,
+ "m_pearson_signed_auto_epr": 3.829105067923717,
+ "m_pearson_signed_baseline_auprc_ratio": 1.8145362413445412,
+ "m_pearson_signed_baseline_epr": 3.829105067923717,
+ "n_eval": 14109,
+ "n_eval_in": 14109,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+}

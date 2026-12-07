@@ -1,0 +1,155 @@
+tf	n_cells	n_constructs	knockdown	n_responders	usable	exclusion_reason	n_cells_total	n_constructs_total	sign_test
+ADNP2	25	1	1	25	True		25	1	False
+ARID3A	0	0		0	False	tf_not_measured	119	1	False
+ARID5B	0	0	-0.606446	0	False	knockdown_below_threshold	118	1	False
+ATF4	49	1	0.908052	3	False	too_few_responders	49	1	False
+ATF5	69	1	0.808464	2209	True		69	1	False
+BCLAF1	82	1	0.91764	7	False	too_few_responders	82	1	False
+BPTF	101	1	0.84117	625	True		101	1	False
+BRCA1	0	0		0	False	too_few_cells_per_construct	14	1	False
+BRD4	0	0	0.388209	0	False	knockdown_below_threshold	77	1	False
+BTAF1	74	1	0.943157	138	True		74	1	False
+CARF	0	0		0	False	tf_not_measured	14	1	False
+CBFA2T3	0	0		0	False	tf_not_measured	111	1	False
+CCND1	0	0	-0.025623	0	False	knockdown_below_threshold	62	2	False
+CDC5L	71	1	0.90848	3900	True		71	1	False
+CEBPG	0	0		0	False	too_few_cells_per_construct	12	1	False
+CEBPZ	51	1	0.81265	1097	True		51	1	False
+CHD4	132	1	0.893811	2323	True		132	1	False
+CLOCK	200	3	0.781633	477	True		718	3	True
+COPS5	32	1	0.831595	706	True		32	1	False
+CTBP2	0	0	0.613974	0	False	knockdown_below_threshold	97	1	False
+CTCF	22	1	0.931751	7	False	too_few_responders	22	1	False
+CXXC1	93	1	0.961346	3136	True		93	1	False
+DAXX	0	0	0.697361	0	False	knockdown_below_threshold	123	1	False
+DDX5	200	1	0.949013	215	True		203	1	False
+DMAP1	43	1	1	1374	True		43	1	False
+DMRTA2	0	0		0	False	tf_not_measured	116	1	False
+DNMT1	113	1	0.898804	984	True		113	1	False
+DR1	39	1	0.914173	939	True		39	1	False
+DRAP1	148	1	0.899755	108	True		148	1	False
+E2F6	156	1	0.793397	0	False	too_few_responders	156	1	False
+E4F1	0	0	0.623068	0	False	knockdown_below_threshold	51	1	False
+ENO1	112	1	0.95565	8	False	too_few_responders	112	1	False
+ETV4	0	0		0	False	tf_not_measured	71	1	False
+EWSR1	116	1	0.774425	65	True		116	1	False
+FOXD4	0	0		0	False	tf_not_measured	117	1	False
+FOXL2	0	0		0	False	tf_not_measured	80	1	False
+FOXO1	0	0		0	False	tf_not_measured	65	1	False
+FOXS1	0	0		0	False	tf_not_measured	88	1	False
+GABPA	0	0	0.69288	0	False	knockdown_below_threshold	67	1	False
+GATA1	0	0		0	False	tf_not_measured	64	1	False
+GTF2A1	40	1	0.749272	66	True		40	1	False
+GTF2B	22	1	0.733481	107	True		22	1	False
+GTF2F1	39	1	0.858639	3	False	too_few_responders	39	1	False
+GTF3A	37	1	0.883243	3437	True		37	1	False
+HCFC1	0	0		0	False	too_few_cells_per_construct	19	1	False
+HDAC3	59	1	0.955684	259	True		59	1	False
+HDAC7	95	1	0.744636	2858	True		95	1	False
+HHEX	0	0		0	False	tf_not_measured	209	1	False
+HINFP	0	0		0	False	tf_not_measured	10	1	False
+HIRA	107	1	0.866544	850	True		244	2	False
+HMBOX1	0	0		0	False	too_few_cells_per_construct	19	1	False
+HMGA1	71	1	0.915939	88	True		71	1	False
+HMGB1	0	0	0.228456	0	False	knockdown_below_threshold	133	2	False
+HMX3	0	0		0	False	tf_not_measured	54	1	False
+HOXA3	0	0		0	False	tf_not_measured	19	1	False
+HOXC10	0	0		0	False	tf_not_measured	89	1	False
+HSF1	0	0	-0.414143	0	False	knockdown_below_threshold	22	1	False
+JAZF1	0	0	0.510188	0	False	knockdown_below_threshold	237	1	False
+KAT5	34	1	0.839688	56	True		34	1	False
+KAT7	69	1	0.900145	37	True		69	1	False
+KAT8	31	1	1	1351	True		56	2	False
+KDM2A	74	1	0.765813	4	False	too_few_responders	74	1	False
+KDM5C	104	1	0.84034	9	False	too_few_responders	104	1	False
+KLF7	48	1	0.914971	241	True		48	1	False
+LDB1	81	1	0.795712	134	True		81	1	False
+LMO2	0	0		0	False	tf_not_measured	268	1	False
+MAX	89	1	0.854225	797	True		89	1	False
+MBD3	200	1	0.8533	24	True		203	1	False
+MED1	56	1	1	489	True		56	1	False
+MED12	0	0		0	False	tf_not_measured	60	1	False
+MED26	0	0		0	False	tf_not_measured	15	1	False
+MEF2A	24	1	0.799094	275	True		24	1	False
+MEIS3	0	0		0	False	tf_not_measured	114	1	False
+MIER1	0	0	0.154373	0	False	knockdown_below_threshold	155	1	False
+MYB	0	0		0	False	tf_not_measured	66	1	False
+MYBBP1A	31	1	1	1046	True		31	1	False
+MYBL2	200	1	0.963373	34	True		894	1	False
+MYC	0	0	0.558891	0	False	knockdown_below_threshold	86	1	False
+MZF1	0	0		0	False	tf_not_measured	121	1	False
+NANOG	0	0		0	False	tf_not_measured	73	1	False
+NCOA4	106	1	0.831475	2	False	too_few_responders	106	1	False
+NFKBIE	0	0		0	False	tf_not_measured	62	1	False
+NFYB	84	1	0.823314	3251	True		84	1	False
+NFYC	121	1	0.745186	3958	True		121	1	False
+NKX6-1	0	0		0	False	tf_not_measured	38	1	False
+NPM1	44	1	0.843213	930	True		44	1	False
+NRF1	0	0		0	False	tf_not_measured	54	1	False
+OTX1	0	0		0	False	tf_not_measured	127	1	False
+PHF5A	47	1	0.819172	3110	True		47	1	False
+PIAS1	67	1	0.72448	86	True		67	1	False
+PIAS4	0	0	0.693985	0	False	knockdown_below_threshold	86	1	False
+POU3F1	0	0		0	False	tf_not_measured	133	1	False
+PPARGC1B	0	0		0	False	tf_not_measured	77	1	False
+PRDM10	0	0		0	False	tf_not_measured	54	1	False
+PRDM4	108	1	0.946002	82	True		108	1	False
+PRDM8	0	0	0.441359	0	False	knockdown_below_threshold	30	1	False
+PREB	22	1	1	1234	True		22	1	False
+PRMT5	0	0	0.687631	0	False	knockdown_below_threshold	172	2	False
+RBBP8	29	1	0.959705	1790	True		29	1	False
+RCOR1	81	1	1	0	False	too_few_responders	81	1	False
+RNF14	184	1	0.907061	6	False	too_few_responders	184	1	False
+RUVBL1	119	1	0.813636	3298	True		119	1	False
+SF1	30	1	0.976386	261	True		30	1	False
+SFPQ	118	1	0.772301	4431	True		118	1	False
+SIN3A	0	0	0.603356	0	False	knockdown_below_threshold	147	2	False
+SMARCB1	62	1	0.894303	1260	True		141	2	False
+SMARCC1	89	1	0.882754	200	True		89	1	False
+SMARCE1	51	1	0.988744	656	True		51	1	False
+SNW1	41	1	0.846832	1744	True		192	2	False
+SON	0	0	0.646478	0	False	knockdown_below_threshold	168	2	False
+SP1	193	1	0.920884	277	True		193	1	False
+SP2	72	1	1	184	True		72	1	False
+SPEN	111	1	0.887299	36	True		111	1	False
+SRCAP	0	0	0.591568	0	False	knockdown_below_threshold	125	1	False
+SRF	95	1	0.838076	1712	True		95	1	False
+SRSF2	0	0	0.639651	0	False	knockdown_below_threshold	40	1	False
+SSRP1	0	0		0	False	too_few_cells_per_construct	10	1	False
+STAT5A	0	0		0	False	tf_not_measured	95	1	False
+STAT5B	0	0		0	False	tf_not_measured	173	1	False
+SUPT20H	185	1	0.925163	577	True		185	1	False
+TADA2A	119	1	0.851339	104	True		119	1	False
+TAF1	0	0		0	False	too_few_cells_per_construct	6	1	False
+TAF12	0	0		0	False	too_few_cells_per_construct	13	1	False
+TAF5	23	1	1	904	True		23	1	False
+TBP	85	1	0.742391	974	True		85	1	False
+TBPL1	106	1	0.84876	711	True		106	1	False
+TBX1	0	0		0	False	tf_not_measured	306	1	False
+TERF2	0	0	0.661169	0	False	knockdown_below_threshold	68	1	False
+TFAM	200	1	0.952303	22	True		3580	1	False
+TFAP4	0	0		0	False	tf_not_measured	25	1	False
+TFDP1	173	1	0.941123	3646	True		173	1	False
+THAP1	152	1	0.924803	3784	True		152	1	False
+THAP11	147	1	0.952394	215	True		147	1	False
+TRRAP	0	0	0.639784	0	False	knockdown_below_threshold	20	1	False
+TSG101	59	1	0.771873	1471	True		59	1	False
+UBTF	0	0	0.296052	0	False	knockdown_below_threshold	297	1	False
+UNCX	0	0		0	False	tf_not_measured	72	1	False
+URI1	86	1	0.917476	1218	True		86	1	False
+USF2	105	1	0.800618	376	True		105	1	False
+VHL	63	1	0.748807	39	True		63	1	False
+YBX1	29	1	0.761682	61	True		29	1	False
+YBX3	69	1	0.752403	287	True		69	1	False
+YY1	0	0	0.633077	0	False	knockdown_below_threshold	86	1	False
+ZBTB14	0	0		0	False	tf_not_measured	58	1	False
+ZBTB17	200	3	0.875413	121	True		285	3	True
+ZBTB4	0	0	-0.0855547	0	False	knockdown_below_threshold	40	1	False
+ZBTB44	79	1	0.856998	761	True		79	1	False
+ZC3H8	0	0		0	False	too_few_cells_per_construct	4	1	False
+ZNF143	32	1	0.756253	1192	True		32	1	False
+ZNF236	102	1	0.93086	2807	True		102	1	False
+ZNF24	49	1	0.954113	0	False	too_few_responders	49	1	False
+ZNF292	133	1	0.959875	190	True		133	1	False
+ZNF335	0	0		0	False	tf_not_measured	47	1	False
+ZNF492	0	0		0	False	tf_not_measured	101	1	False

@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage{fullpage,booktabs,graphicx,hyperref,float,array}
+\input{values.tex}
+\title{EXP-20261116-GB-1: Exploratory - can the one dataset that failed in C8 (\#169, now fixed) be scored, and what is its EPR lift?}
+\author{grnbench report generated from EXP-20261116-GB-1}
+\date{}
+\begin{document}
+\maketitle
+\section*{Status}
+Experiment EXP-20261116-GB-1, type: exploratory. Record status: not started (filled when the job ends). Reproduced by: nobody yet.
+\section{Configuration summary}
+\input{tables/configuration.tex}
+\section{Methods}
+\begin{description}
+\item[type] exploratory (a completion of EXP-20261022-GB-1; it does not feed a headline claim)
+\item[question] with the fix, can this dataset be scored by the same procedure as C8, and what is the paired EPR difference pearson\_motif - pearson\_signed on it? One dataset: no test is possible and none is made; the answer is a number and a status for that dataset.
+\item[primary endpoint] EPR (auto arm), mean over contexts within the dataset, as computed by real\_bench. Secondary, reported: EPR (baseline arm); AUPRC ratio (auto and baseline arms).
+\item[unit of analysis] dataset. n = 1 (descriptive).
+\item[exclusion rules] those of EXP-20261022-GB-1 (a) to (f). If the dataset fails again, the failure and its message are the result; a second resubmission is not made without a new decision.
+\item[comparison family] the pair (pearson\_motif, pearson\_signed), as in C8; no test.
+\item[code] branch gb/c8-complete-120 = the C8 run commit 7e4bcb6 + 17f56c2 (the 5 lines of src/grnbench/pipeline.py of \#171 as on main, and its test, appended to tests/test\_features\_pipeline.py; the docs of that squash commit are not taken) + the commit that adds this record. Nothing else differs from 7e4bcb6. hpc/hpc.sh sync writes the commit to GIT\_COMMIT; the job copies it into the results as CODE\_COMMIT. At 17f56c2, python -m pytest -q -p no:cacheprovider tests/test\_features\_pipeline.py: 13 passed (Windows, Python 3.11, venv from the lock).
+\item[environment] conda env grnbench on the cluster (the one of C8), Python 3.11, requirements/lock-py311.txt; no extra packages.
+\item[machine] Bocconi HPC, partition/QOS stud, 8 CPUs, one job.
+\item[models scored] pearson\_motif, pearson\_signed
+\end{description}
+
+\section{Results}
+\subsection{Primary comparison}
+The primary comparison pearson\_motif vs pearson\_signed has no data in this run.
+
+\subsection{Performance per model, across datasets}
+\input{tables/models.tex}
+\subsection{Performance per dataset}
+\input{tables/per_dataset.tex}
+\subsection{Comparative summary: declared comparisons}
+
+\section{Visualizations and explainability}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/calibration_cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9.png}
+\caption{-   (n = 20000 edges) - built from  pearson\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/motif_lift_cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9_pearson_signed.png}
+\caption{-   (n = shared TFs) - built from  pearson\_signed.tsv.gz vs pearson\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/network_cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9.png}
+\caption{-   (n = 60 edges) - built from  pearson\_motif.tsv.gz}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/pr_cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9.png}
+\caption{-   (n = 20000 edges) - built from  artifacts/cxg\_\_10x-5-v1\_\_homo-sapiens\_\_bone-marrow\_\_965386e9/auto/ctx0}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/scores_auprc_ratio_auto.png}
+\caption{-   (n = 1 datasets) - built from  rows/ .json (auto/auprc\_ratio)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/scores_auprc_ratio_baseline.png}
+\caption{-   (n = 1 datasets) - built from  rows/ .json (baseline/auprc\_ratio)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/scores_epr_auto.png}
+\caption{-   (n = 1 datasets) - built from  rows/ .json (auto/epr)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/scores_epr_baseline.png}
+\caption{-   (n = 1 datasets) - built from  rows/ .json (baseline/epr)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../viz/tf_recovery_cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9.png}
+\caption{-   (n = up to 30 TFs) - built from  artifacts/cxg\_\_10x-5-v1\_\_homo-sapiens\_\_bone-marrow\_\_965386e9/auto}
+\end{figure}
+
+\section{Limitations}
+\begin{itemize}
+\item Exploratory experiment: results need a confirmatory rerun before a headline claim.
+\end{itemize}
+
+\end{document}

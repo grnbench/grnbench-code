@@ -1,0 +1,23 @@
+{
+ "arm": "on",
+ "genes_in_db": 788,
+ "genes_total": 1120,
+ "m_pearson_motif_auto_auprc_ratio": 1.5015454744639534,
+ "m_pearson_motif_auto_epr": 1.85852723706051,
+ "m_pearson_motif_baseline_auprc_ratio": 1.5015454744639534,
+ "m_pearson_motif_baseline_epr": 1.85852723706051,
+ "m_pearson_signed_auto_auprc_ratio": 1.0626429331723615,
+ "m_pearson_signed_auto_epr": 1.2151908857703335,
+ "m_pearson_signed_baseline_auprc_ratio": 1.0626429331723615,
+ "m_pearson_signed_baseline_epr": 1.2151908857703335,
+ "n_blocked": 0,
+ "n_eval": 13515,
+ "n_eval_in": 13515,
+ "n_eval_renamed": 5,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "snapshot_sha256": {
+  "hgnc_complete_set.txt": "d93ce6b22d01dc1e1ded28857246951d605ead47ed17ef973ad1142b1d13bed0"
+ },
+ "task": "cxg__10x-3-v3__homo-sapiens__retina__d95ab381"
+}

@@ -1,0 +1,33 @@
+{
+  "by_condition": {
+    "clean": {
+      "completed": 78,
+      "errors": 2,
+      "missing": 0,
+      "tasks": 80
+    },
+    "damaged_15": {
+      "completed": 17,
+      "errors": 0,
+      "missing": 63,
+      "tasks": 80
+    },
+    "doublets_20": {
+      "completed": 17,
+      "errors": 0,
+      "missing": 63,
+      "tasks": 80
+    }
+  },
+  "completed": 112,
+  "consistent": true,
+  "error_classes": {
+    "TypeError": 2
+  },
+  "errors": 2,
+  "missing": 126,
+  "rows": 114,
+  "tasks": 240,
+  "tasks_sha256": "3b3f9fcad2133fed6a9ab288aa32fd3141a852b3fb6e2ab2fd4be9802d036249",
+  "unlisted": []
+}

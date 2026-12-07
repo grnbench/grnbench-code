@@ -1,0 +1,14 @@
+{
+ "H1a pearson_motif > pearson_signed": "inconclusive",
+ "H1a grnboost2_motif > grnboost2": "inconclusive",
+ "H1a regdiffusion_motif > regdiffusion": "inconclusive",
+ "H1b pearson_motif > pearson_motif_genetf": "inconclusive",
+ "H1b grnboost2_motif > grnboost2_motif_genetf": "inconclusive",
+ "H1b regdiffusion_motif > regdiffusion_motif_genetf": "inconclusive",
+ "H2 pearson_signed > own propensity": "inconclusive",
+ "H2 pearson_motif > own propensity": "inconclusive",
+ "H2 grnboost2 > own propensity": "inconclusive",
+ "H2 grnboost2_motif > own propensity": "inconclusive",
+ "H2 regdiffusion > own propensity": "inconclusive",
+ "H2 regdiffusion_motif > own propensity": "inconclusive"
+}

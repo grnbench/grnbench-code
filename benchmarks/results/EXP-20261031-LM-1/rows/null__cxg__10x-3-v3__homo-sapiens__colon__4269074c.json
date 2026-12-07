@@ -1,0 +1,18 @@
+{
+ "arm": "null",
+ "genes_in_db": 983,
+ "genes_total": 1120,
+ "m_pearson_motif_auto_auprc_ratio": 1.5205975256245603,
+ "m_pearson_motif_auto_epr": 2.3208568151352247,
+ "m_pearson_motif_baseline_auprc_ratio": 1.5205975256245603,
+ "m_pearson_motif_baseline_epr": 2.3208568151352247,
+ "m_pearson_signed_auto_auprc_ratio": 1.3791453136314138,
+ "m_pearson_signed_auto_epr": 2.5695200453282845,
+ "m_pearson_signed_baseline_auprc_ratio": 1.3791453136314138,
+ "m_pearson_signed_baseline_epr": 2.5695200453282845,
+ "n_eval": 13457,
+ "n_eval_in": 13457,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v3__homo-sapiens__colon__4269074c"
+}

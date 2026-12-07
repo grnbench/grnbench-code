@@ -1,0 +1,12 @@
+# Normalize line endings; shell scripts must stay LF or bash on the cluster breaks.
+* text=auto
+*.sh text eol=lf
+*.sbatch text eol=lf
+*.py text eol=lf
+*.R text eol=lf
+*.png binary
+*.svg text
+# Result files are stored byte-for-byte so SHA256SUMS verify on every OS
+benchmarks/results/** -text
+# A job's own report kept as the job wrote it (blank line at the end included): no whitespace check
+benchmarks/results/EXP-20261025-GB-1/COMPARE_job718092.md -whitespace

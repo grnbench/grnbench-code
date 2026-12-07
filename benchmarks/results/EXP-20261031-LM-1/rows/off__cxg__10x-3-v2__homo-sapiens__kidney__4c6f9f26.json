@@ -1,0 +1,18 @@
+{
+ "arm": "off",
+ "genes_in_db": 974,
+ "genes_total": 1105,
+ "m_pearson_motif_auto_auprc_ratio": 1.5914390586566347,
+ "m_pearson_motif_auto_epr": 2.529843139686279,
+ "m_pearson_motif_baseline_auprc_ratio": 1.298197388791013,
+ "m_pearson_motif_baseline_epr": 1.814859521331946,
+ "m_pearson_signed_auto_auprc_ratio": 1.3852217980899717,
+ "m_pearson_signed_auto_epr": 2.191024862049724,
+ "m_pearson_signed_baseline_auprc_ratio": 1.189290067713379,
+ "m_pearson_signed_baseline_epr": 1.4972591050988555,
+ "n_eval": 13488,
+ "n_eval_in": 13488,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v2__homo-sapiens__kidney__4c6f9f26"
+}

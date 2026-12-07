@@ -1,0 +1,4 @@
+{"peak_rss_mb": 311.5, "stage": "start", "task": "cxg__10x-multiome__homo-sapiens__brain__0b024b1e__doublets_20"}
+{"peak_rss_mb": 12686.3, "stage": "degraded-copy-ready", "task": "cxg__10x-multiome__homo-sapiens__brain__0b024b1e__doublets_20"}
+{"peak_rss_mb": 12686.3, "stage": "diagnosis-ready", "task": "cxg__10x-multiome__homo-sapiens__brain__0b024b1e__doublets_20"}
+{"peak_rss_mb": 12686.3, "stage": "screen-start", "task": "cxg__10x-multiome__homo-sapiens__brain__0b024b1e__doublets_20"}

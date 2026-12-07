@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use GRNBench, please cite it as below."
+title: "GRNBench: a unified, reproducible framework for standardized preprocessing and benchmarking of gene regulatory network inference from single-cell transcriptomics"
+type: software
+license: MIT
+version: 0.8.0
+# Archive DOI of the 0.8.0 release (Zenodo). There is deliberately no repository-code entry and no
+# date-released: the archive is the citable record.
+doi: 10.5281/zenodo.24262690
+abstract: >-
+  GRNBench is a context-aware data-cleaning engine for gene regulatory network (GRN) inference from
+  single-cell RNA-seq counts. It profiles a dataset, chooses and applies a cleaning pipeline for each
+  cellular context with the reasons recorded, runs built-in or user-supplied GRN models on the same
+  cleaned input, and compares them side by side with calibrated statistics (score-permutation nulls,
+  Holm-corrected paired tests over independent datasets). It has a command line, a browser interface
+  and provenance manifests for every step.
+authors:
+  # The three authors of the code contributed equally and are listed in alphabetical order (agreed by the team). The preprint has a
+  # fourth, supervising author who is not on the code record: do not add that author here.
+  - given-names: Gabriele
+    family-names: Bambini
+    affiliation: "Bocconi University; Humanitas University; University of Pavia"
+    orcid: "https://orcid.org/0009-0006-1929-0716"
+  - given-names: Lorenzo
+    family-names: De Santis
+    affiliation: "Bocconi University; Humanitas University"
+    orcid: "https://orcid.org/0009-0003-6181-7241"
+  - given-names: Luca
+    family-names: Mascaro
+    affiliation: "Bocconi University; Humanitas University"
+    orcid: "https://orcid.org/0009-0005-9097-7804"
+keywords:
+  - gene regulatory networks
+  - single-cell RNA-seq
+  - preprocessing
+  - benchmarking

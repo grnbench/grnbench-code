@@ -1,0 +1,18 @@
+{
+ "arm": "off",
+ "genes_in_db": 1009,
+ "genes_total": 1134,
+ "m_pearson_motif_auto_auprc_ratio": 1.7967253614038048,
+ "m_pearson_motif_auto_epr": 2.8705639529009455,
+ "m_pearson_motif_baseline_auprc_ratio": 1.7967253614038048,
+ "m_pearson_motif_baseline_epr": 2.8705639529009455,
+ "m_pearson_signed_auto_auprc_ratio": 1.7983363722663204,
+ "m_pearson_signed_auto_epr": 2.9998686354640514,
+ "m_pearson_signed_baseline_auprc_ratio": 1.7983363722663204,
+ "m_pearson_signed_baseline_epr": 2.9998686354640514,
+ "n_eval": 11807,
+ "n_eval_in": 11807,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v3__mus-musculus__ovary__c32b7e3d"
+}

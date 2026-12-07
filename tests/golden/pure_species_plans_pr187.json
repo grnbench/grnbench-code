@@ -1,0 +1,3172 @@
+{
+ "plans": {
+  "contradiction/no_tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "dorothea",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {
+     "organism": {
+      "human": 12,
+      "mouse": 16
+     }
+    },
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks mouse-like",
+      "source": "matrix",
+      "value": "mouse",
+      "weight": 4
+     },
+     {
+      "key": "organism",
+      "snippet": "uns['organism']: Homo sapiens",
+      "source": "metadata:uns['organism']",
+      "value": "human",
+      "weight": 12
+     },
+     {
+      "key": "organism",
+      "snippet": "majority value of obs['organism']: Mus musculus",
+      "source": "metadata:obs['organism']",
+      "value": "mouse",
+      "weight": 12
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "metadata:uns",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "mouse",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "mouse",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 0,
+    "tf_requested": 0,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "dorothea",
+    "blocked_by_dependency": false,
+    "chosen": "dorothea",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [
+       {
+        "delta": 2,
+        "refs": [
+         "dorothea2019"
+        ],
+        "text": "organism mouse: curated TFs"
+       }
+      ],
+      "score": 2.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [
+       {
+        "delta": 1.5,
+        "refs": [
+         "collectri2023"
+        ],
+        "text": "larger curated collection"
+       }
+      ],
+      "score": 1.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [
+       {
+        "delta": 0.25,
+        "refs": [],
+        "text": "executable fallback when no curated regulator collection can run"
+       }
+      ],
+      "score": 0.25,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "no TF list was supplied"
+       }
+      ],
+      "score": -3.5,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "collectri",
+    "uncertain": true
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = dorothea] organism mouse: curated TFs",
+    "source": "knowledge base",
+    "value": "dorothea:mouse"
+   },
+   "warnings": [
+    "Curated organism fields contradict each other: uns['organism']: Homo sapiens ('human'); majority value of obs['organism']: Mus musculus ('mouse'). None is used (D-036): the organism comes from the gene identifiers, 'mouse'.",
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'.",
+    "Sources disagree on organism: {'mouse': 16, 'human': 12} - using 'mouse'."
+   ]
+  },
+  "human/no_tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "dorothea",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {},
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks human-like",
+      "source": "matrix",
+      "value": "human",
+      "weight": 4
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "human",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "human",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 0,
+    "tf_requested": 0,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "dorothea",
+    "blocked_by_dependency": false,
+    "chosen": "dorothea",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [
+       {
+        "delta": 2,
+        "refs": [
+         "dorothea2019"
+        ],
+        "text": "organism human: curated TFs"
+       }
+      ],
+      "score": 2.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [
+       {
+        "delta": 1.5,
+        "refs": [
+         "collectri2023"
+        ],
+        "text": "larger curated collection"
+       }
+      ],
+      "score": 1.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [
+       {
+        "delta": 0.25,
+        "refs": [],
+        "text": "executable fallback when no curated regulator collection can run"
+       }
+      ],
+      "score": 0.25,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "no TF list was supplied"
+       }
+      ],
+      "score": -3.5,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "collectri",
+    "uncertain": true
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = dorothea] organism human: curated TFs",
+    "source": "knowledge base",
+    "value": "dorothea:human"
+   },
+   "warnings": [
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'."
+   ]
+  },
+  "human/tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "user_file",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {},
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks human-like",
+      "source": "matrix",
+      "value": "human",
+      "weight": 4
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "human",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "human",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 15,
+    "tf_requested": 15,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "user_file",
+    "blocked_by_dependency": false,
+    "chosen": "user_file",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 4,
+        "refs": [],
+        "text": "TF list given: 15/15 detected in the data"
+       }
+      ],
+      "score": 4.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "dorothea",
+    "uncertain": false
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = user_file] knowledge-base default; TF list given: 15/15 detected in the data",
+    "source": "knowledge base",
+    "value": "file"
+   },
+   "warnings": [
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'."
+   ]
+  },
+  "human_curated/no_tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "dorothea",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {},
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks human-like",
+      "source": "matrix",
+      "value": "human",
+      "weight": 4
+     },
+     {
+      "key": "organism",
+      "snippet": "uns['organism']: Homo sapiens",
+      "source": "metadata:uns['organism']",
+      "value": "human",
+      "weight": 12
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "metadata:uns",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "human",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "human",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 0,
+    "tf_requested": 0,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "dorothea",
+    "blocked_by_dependency": false,
+    "chosen": "dorothea",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [
+       {
+        "delta": 2,
+        "refs": [
+         "dorothea2019"
+        ],
+        "text": "organism human: curated TFs"
+       }
+      ],
+      "score": 2.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [
+       {
+        "delta": 1.5,
+        "refs": [
+         "collectri2023"
+        ],
+        "text": "larger curated collection"
+       }
+      ],
+      "score": 1.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [
+       {
+        "delta": 0.25,
+        "refs": [],
+        "text": "executable fallback when no curated regulator collection can run"
+       }
+      ],
+      "score": 0.25,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "no TF list was supplied"
+       }
+      ],
+      "score": -3.5,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "collectri",
+    "uncertain": true
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = dorothea] organism human: curated TFs",
+    "source": "knowledge base",
+    "value": "dorothea:human"
+   },
+   "warnings": [
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'."
+   ]
+  },
+  "mouse/no_tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "dorothea",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {},
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks mouse-like",
+      "source": "matrix",
+      "value": "mouse",
+      "weight": 4
+     },
+     {
+      "key": "organism",
+      "snippet": "uns['organism']: Mus musculus",
+      "source": "metadata:uns['organism']",
+      "value": "mouse",
+      "weight": 12
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "metadata:uns",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "mouse",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "mouse",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 0,
+    "tf_requested": 0,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "dorothea",
+    "blocked_by_dependency": false,
+    "chosen": "dorothea",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [
+       {
+        "delta": 2,
+        "refs": [
+         "dorothea2019"
+        ],
+        "text": "organism mouse: curated TFs"
+       }
+      ],
+      "score": 2.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [
+       {
+        "delta": 1.5,
+        "refs": [
+         "collectri2023"
+        ],
+        "text": "larger curated collection"
+       }
+      ],
+      "score": 1.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [
+       {
+        "delta": 0.25,
+        "refs": [],
+        "text": "executable fallback when no curated regulator collection can run"
+       }
+      ],
+      "score": 0.25,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "no TF list was supplied"
+       }
+      ],
+      "score": -3.5,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "collectri",
+    "uncertain": true
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = dorothea] organism mouse: curated TFs",
+    "source": "knowledge base",
+    "value": "dorothea:mouse"
+   },
+   "warnings": [
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'."
+   ]
+  },
+  "mouse/tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "user_file",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {},
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks mouse-like",
+      "source": "matrix",
+      "value": "mouse",
+      "weight": 4
+     },
+     {
+      "key": "organism",
+      "snippet": "uns['organism']: Mus musculus",
+      "source": "metadata:uns['organism']",
+      "value": "mouse",
+      "weight": 12
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "metadata:uns",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "mouse",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "mouse",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 15,
+    "tf_requested": 15,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "user_file",
+    "blocked_by_dependency": false,
+    "chosen": "user_file",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 4,
+        "refs": [],
+        "text": "TF list given: 15/15 detected in the data"
+       }
+      ],
+      "score": 4.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "dorothea",
+    "uncertain": false
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = user_file] knowledge-base default; TF list given: 15/15 detected in the data",
+    "source": "knowledge base",
+    "value": "file"
+   },
+   "warnings": [
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'."
+   ]
+  },
+  "stray_mouse_label/no_tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "dorothea",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {},
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks human-like",
+      "source": "matrix",
+      "value": "human",
+      "weight": 4
+     },
+     {
+      "key": "organism_stray",
+      "snippet": "obs['organism']: 12 of 1,200 labelled cells say 'Mus musculus'",
+      "source": "metadata:obs['organism']",
+      "value": "obs['organism']",
+      "weight": 0
+     },
+     {
+      "key": "organism",
+      "snippet": "labelled values of obs['organism']: Homo sapiens",
+      "source": "metadata:obs['organism']",
+      "value": "human",
+      "weight": 12
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "human",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "human",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 0,
+    "tf_requested": 0,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "dorothea",
+    "blocked_by_dependency": false,
+    "chosen": "dorothea",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [
+       {
+        "delta": 2,
+        "refs": [
+         "dorothea2019"
+        ],
+        "text": "organism human: curated TFs"
+       }
+      ],
+      "score": 2.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [
+       {
+        "delta": 1.5,
+        "refs": [
+         "collectri2023"
+        ],
+        "text": "larger curated collection"
+       }
+      ],
+      "score": 1.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [
+       {
+        "delta": 0.25,
+        "refs": [],
+        "text": "executable fallback when no curated regulator collection can run"
+       }
+      ],
+      "score": 0.25,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "no TF list was supplied"
+       }
+      ],
+      "score": -3.5,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "collectri",
+    "uncertain": true
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = dorothea] organism human: curated TFs",
+    "source": "knowledge base",
+    "value": "dorothea:human"
+   },
+   "warnings": [
+    "Organism field obs['organism']: 12 of 1,200 labelled cells say 'Mus musculus': too few to count (at least 5% of the labelled cells), ignored (D-036).",
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'."
+   ]
+  },
+  "unverifiable/no_tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "all_genes",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {},
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks human-like",
+      "source": "matrix",
+      "value": "human",
+      "weight": 4
+     },
+     {
+      "key": "organism_unverifiable",
+      "snippet": "majority value of obs['organism']: Healthy donor",
+      "source": "metadata:obs['organism']",
+      "value": "obs['organism']",
+      "weight": 0
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "human",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "human",
+    "organism_unverified": "the organism field (majority value of obs['organism']: Healthy donor) cannot be verified as a species",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 0,
+    "tf_requested": 0,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "all_genes",
+    "blocked_by_dependency": false,
+    "chosen": "all_genes",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "no TF list, and the organism field (majority value of obs['organism']: Healthy donor) cannot be verified as a species: no species-specific curated list"
+       }
+      ],
+      "score": 0.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "no TF list was supplied"
+       }
+      ],
+      "score": -3.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "the organism field (majority value of obs['organism']: Healthy donor) cannot be verified as a species: no species-specific curated list"
+       }
+      ],
+      "score": -4.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "the organism field (majority value of obs['organism']: Healthy donor) cannot be verified as a species: no species-specific curated list"
+       }
+      ],
+      "score": -4.0,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "user_file",
+    "uncertain": false
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = all_genes] no TF list, and the organism field (majority value of obs['organism']: Healthy donor) cannot be verified as a species: no species-specific curated list; the organism field (majority value of obs['organism']: Healthy donor) cannot be verified as a species: no species-specific curated list",
+    "source": "knowledge base",
+    "value": "none"
+   },
+   "warnings": [
+    "The organism field the majority of obs['organism'] says 'Healthy donor': grnbench cannot verify it as a species, so no species-specific curated list (DoRothEA, CollecTRI) or reference network is applied; set organism_ontology_term_id (or a recognised species name) or pass --tf-list (the organism 'human' comes from the other evidence) (D-036).",
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'."
+   ]
+  },
+  "zebrafish/no_tfs": {
+   "choices": {
+    "ambient_rna": "none",
+    "batch": "none",
+    "cell_calling": "as_provided",
+    "cell_qc_thresholds": "mad",
+    "confounders": "none",
+    "context_scope": "per_cell_type",
+    "doublets": "scrublet",
+    "gene_filter": "min_cells",
+    "hvg": "all_genes",
+    "identifier_mapping": "keep",
+    "normalization": "cpm_log1p",
+    "pseudotime": "none",
+    "regulators": "all_genes",
+    "sparsity": "single_cells",
+    "subsample": "none"
+   },
+   "context": {
+    "conflicts": {
+     "organism": {
+      "danio rerio": 12,
+      "mouse": 4
+     }
+    },
+    "facts": [
+     {
+      "key": "organism",
+      "snippet": "gene symbol casing looks mouse-like",
+      "source": "matrix",
+      "value": "mouse",
+      "weight": 4
+     },
+     {
+      "key": "organism",
+      "snippet": "uns['organism']: Danio rerio",
+      "source": "metadata:uns['organism']",
+      "value": "danio rerio",
+      "weight": 12
+     },
+     {
+      "key": "batch_key",
+      "snippet": "column 'batch' (auto-detected)",
+      "source": "metadata:obs",
+      "value": "batch",
+      "weight": 2
+     },
+     {
+      "key": "cell_type_key",
+      "snippet": "column 'cell_type' with 3 levels",
+      "source": "metadata:obs",
+      "value": "cell_type",
+      "weight": 4
+     },
+     {
+      "key": "platform",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "10x Chromium",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": "tic) Synthetic single-cell RNA-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequenc",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 2
+     },
+     {
+      "key": "technology",
+      "snippet": ", simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch",
+      "source": "readme:README.md",
+      "value": "umi",
+      "weight": 1
+     },
+     {
+      "key": "value_type",
+      "snippet": "-seq, simulated to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), thr",
+      "source": "readme:README.md",
+      "value": "raw_counts",
+      "weight": 1
+     },
+     {
+      "key": "n_cells_declared",
+      "snippet": "to look like 10x Genomics Chromium v3 data: raw UMI counts, 1200 cells in two sequencing batches (column `batch`), three cell type",
+      "source": "readme:README.md",
+      "value": "1200",
+      "weight": 1
+     },
+     {
+      "key": "technology",
+      "snippet": "31% of non-zero values are 1, max value 683",
+      "source": "matrix",
+      "value": "umi",
+      "weight": 4
+     }
+    ],
+    "sources_failed": [],
+    "sources_read": [
+     "matrix",
+     "metadata:uns",
+     "readme:README.md",
+     "readme:tfs.txt"
+    ],
+    "summary": {
+     "accessions": [],
+     "batch_key": "batch",
+     "cell_type_key": "cell_type",
+     "donor_key": null,
+     "n_cells_declared": "1200",
+     "organism": "danio rerio",
+     "perturbation": null,
+     "platform": "10x Chromium",
+     "technology": "umi",
+     "time_course": null,
+     "tissue": null,
+     "value_type": "raw_counts"
+    }
+   },
+   "identifier_mapping": {
+    "best_overall": "keep",
+    "blocked_by_dependency": false,
+    "chosen": "keep",
+    "decision": "identifier_mapping",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Keep as loaded",
+      "option": "keep",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": 2,
+        "refs": [],
+        "text": "identifiers already look like symbols"
+       }
+      ],
+      "score": 2.5,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "Map Ensembl IDs to symbols",
+      "option": "ensembl_to_symbol",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": false,
+      "name": "Official symbols (HGNC / MGI)",
+      "option": "official_symbols",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "missing: data:nomenclature"
+     },
+     {
+      "available": false,
+      "name": "Map to another organism's orthologs",
+      "option": "orthologs",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": "planned in grnbench, not implemented yet"
+     }
+    ],
+    "question": "How are gene identifiers made to match TF lists and gold standards?",
+    "runner_up": "ensembl_to_symbol",
+    "uncertain": false
+   },
+   "profile": {
+    "batch_celltype_cramers_v": 0.03939631580074102,
+    "batch_depth_ratio": 1.3222585916519165,
+    "batch_key": "batch",
+    "batch_silhouette": 0.08698655664920807,
+    "cell_type_key": "cell_type",
+    "data_technology_hint": "umi",
+    "dependencies": {
+     "ambient_rna.cellbender": false,
+     "ambient_rna.decontx": false,
+     "ambient_rna.none": true,
+     "ambient_rna.soupx": false,
+     "batch.center_per_batch": true,
+     "batch.combat": true,
+     "batch.harmony": false,
+     "batch.none": true,
+     "batch.per_batch_consensus": false,
+     "batch.scvi_denoised": false,
+     "cell_calling.as_provided": true,
+     "cell_calling.emptydrops": false,
+     "cell_calling.knee": true,
+     "cell_qc_thresholds.fixed": true,
+     "cell_qc_thresholds.mad": true,
+     "cell_qc_thresholds.mad_per_batch": true,
+     "cell_qc_thresholds.miqc": false,
+     "confounders.cell_cycle": false,
+     "confounders.none": true,
+     "context_scope.per_cell_type": true,
+     "context_scope.pooled": true,
+     "context_scope.selected_type": true,
+     "doublets.doubletfinder": false,
+     "doublets.none": true,
+     "doublets.scdblfinder": false,
+     "doublets.scrublet": true,
+     "doublets.solo": false,
+     "gene_filter.min_cells": true,
+     "gene_filter.min_cells_drop_qc_genes": true,
+     "hvg.all_genes": true,
+     "hvg.tf_plus_1000": true,
+     "hvg.tf_plus_2000": true,
+     "hvg.tf_plus_500": true,
+     "identifier_mapping.ensembl_to_symbol": true,
+     "identifier_mapping.keep": true,
+     "identifier_mapping.official_symbols": false,
+     "identifier_mapping.orthologs": false,
+     "normalization.cpm_log1p": true,
+     "normalization.pearson_residuals": true,
+     "normalization.raw_counts": true,
+     "normalization.scran": false,
+     "normalization.sctransform": false,
+     "pseudotime.dpt": false,
+     "pseudotime.none": true,
+     "pseudotime.provided": true,
+     "pseudotime.slingshot": false,
+     "regulators.all_genes": true,
+     "regulators.collectri": true,
+     "regulators.dorothea": true,
+     "regulators.user_file": true,
+     "sparsity.imputation": false,
+     "sparsity.metacells": true,
+     "sparsity.pseudobulk": true,
+     "sparsity.single_cells": true,
+     "subsample.none": true,
+     "subsample.random": true,
+     "subsample.stratified": true
+    },
+    "frac_ones_among_nonzero": 0.3112090870943678,
+    "id_verdict": "symbols",
+    "library_cv": 0.48552602529525757,
+    "max_count": 683.0,
+    "median_counts_per_cell": 3318.0,
+    "median_genes_per_cell": 597.0,
+    "median_pct_mito": 17.9355525970459,
+    "min_cells_per_batch": 590,
+    "min_cells_per_type": 240,
+    "n_batches": 2,
+    "n_cell_types": 3,
+    "n_cell_types_with_enough_cells": 3,
+    "n_cells": 1200,
+    "n_genes": 900,
+    "n_mito_genes": 13,
+    "notes": [],
+    "organism": "danio rerio",
+    "platform": "10x Chromium",
+    "raw_droplets_suspected": false,
+    "sparsity": 0.36450370370370366,
+    "technology": "umi",
+    "tf_detected": 0,
+    "tf_requested": 0,
+    "time_course": false
+   },
+   "regulators": {
+    "best_overall": "all_genes",
+    "blocked_by_dependency": false,
+    "chosen": "all_genes",
+    "decision": "regulators",
+    "impact": "high",
+    "options": [
+     {
+      "available": true,
+      "name": "Every gene",
+      "option": "all_genes",
+      "reasons": [
+       {
+        "delta": 0.25,
+        "refs": [],
+        "text": "executable fallback when no curated regulator collection can run"
+       },
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "no TF list and organism unknown"
+       }
+      ],
+      "score": 0.75,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "DoRothEA TFs",
+      "option": "dorothea",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "CollecTRI TFs",
+      "option": "collectri",
+      "reasons": [],
+      "score": 0.0,
+      "unavailable_reason": ""
+     },
+     {
+      "available": true,
+      "name": "User TF list",
+      "option": "user_file",
+      "reasons": [
+       {
+        "delta": 0.5,
+        "refs": [],
+        "text": "knowledge-base default"
+       },
+       {
+        "delta": -4,
+        "refs": [],
+        "text": "no TF list was supplied"
+       }
+      ],
+      "score": -3.5,
+      "unavailable_reason": ""
+     }
+    ],
+    "question": "Where does the list of candidate regulators come from?",
+    "runner_up": "dorothea",
+    "uncertain": true
+   },
+   "tf_source": {
+    "key": "tf_source",
+    "label": "Transcription-factor list",
+    "options": [
+     "file",
+     "dorothea:human",
+     "dorothea:mouse",
+     "collectri:human",
+     "collectri:mouse",
+     "none"
+    ],
+    "reason": "[regulators = all_genes] executable fallback when no curated regulator collection can run; no TF list and organism unknown; the organism 'danio rerio' is the curated metadata (uns['organism']: Danio rerio); gene-name casing says 'mouse': not followed, but TF lists and reference networks are matched to the genes by identifier, so one for 'danio rerio' may not match these genes",
+    "source": "knowledge base",
+    "value": "none"
+   },
+   "warnings": [
+    "Organism is danio rerio: no curated TF list or reference network for this species ships with grnbench - provide a TF list (human orthologs are an approximation, regulatory edges are not always conserved).",
+    "Organism 'danio rerio' comes from the curated metadata (uns['organism']: Danio rerio), which is never outvoted (D-036), but gene-name casing says 'mouse': TF lists and reference networks are matched to the genes by identifier, so check that the ones for 'danio rerio' match these gene identifiers.",
+    "ambient_rna: best option 'DecontX' is unavailable (missing: r:celda); using 'none'.",
+    "doublets: best option 'scDblFinder' is unavailable (missing: r:scDblFinder); using 'scrublet'.",
+    "Sources disagree on organism: {'mouse': 4, 'danio rerio': 12} - using 'danio rerio'."
+   ]
+  }
+ }
+}

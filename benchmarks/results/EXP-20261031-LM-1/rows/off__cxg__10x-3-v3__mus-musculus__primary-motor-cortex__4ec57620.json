@@ -1,0 +1,18 @@
+{
+ "arm": "off",
+ "genes_in_db": 943,
+ "genes_total": 1107,
+ "m_pearson_motif_auto_auprc_ratio": 1.249741949584653,
+ "m_pearson_motif_auto_epr": 1.8758147236162235,
+ "m_pearson_motif_baseline_auprc_ratio": 1.2951145913229867,
+ "m_pearson_motif_baseline_epr": 2.598791170223267,
+ "m_pearson_signed_auto_auprc_ratio": 1.0281952815807671,
+ "m_pearson_signed_auto_epr": 1.5855166971287573,
+ "m_pearson_signed_baseline_auprc_ratio": 1.0461047664552954,
+ "m_pearson_signed_baseline_epr": 1.653776199232988,
+ "n_eval": 14045,
+ "n_eval_in": 14045,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620"
+}

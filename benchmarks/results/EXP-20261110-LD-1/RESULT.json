@@ -1,0 +1,30 @@
+{
+  "code_commit": "2968b9434f4c765e85d86929ad4cff95722996d3",
+  "experiment": "EXP-20261110-LD-1",
+  "gate": {
+    "max_rss_gib": 192.0,
+    "memory_pass": false,
+    "primary_pass": false,
+    "terminal_row_pass": true
+  },
+  "job_id": "752673",
+  "memory_stages": {
+    "count": 40,
+    "last": "complete",
+    "process_peak_rss_mib": 214333.3
+  },
+  "row": {
+    "candidate_count": 17,
+    "error": null,
+    "expected": 1,
+    "observed": 1,
+    "seconds": 15903.7
+  },
+  "slurm": {
+    "elapsed": "04:25:32",
+    "exit_code": "0:0",
+    "max_rss_gib": 209.805351,
+    "max_rss_kib": 219996856,
+    "state": "COMPLETED"
+  }
+}

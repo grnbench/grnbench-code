@@ -1,0 +1,116 @@
+[build-system]
+# Exact pin: the wheel and sdist bytes (and so their hashes) depend on the hatchling version; the lock file pins the same.
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grnbench"
+version = "0.8.0"
+description = "Context-aware data cleaning and model comparison for gene regulatory network inference, with calibrated statistics and provenance"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "The grnbench authors" }]
+dependencies = [
+    "anndata>=0.10",
+    "scanpy>=1.10",
+    "numpy>=1.24",
+    # 2.1.4: the interface uses Styler.map (pandas 2.1), and pandas 2.0.x is binary-incompatible with numpy 2.
+    # <3: the lock and the cluster env built from it (pandas 2.3.3, anndata 0.12) are on pandas 2; pandas 3
+    # changes string and missing-value handling, and anndata 0.12 fails to write .h5ad files with it.
+        "pandas>=2.1.4,<3",
+    "scipy>=1.10",
+    # scanpy's scrublet needs scikit-image to pick its doublet threshold; without it doublet
+    # calling falls back to a crude heuristic (issue #2).
+    "scikit-image>=0.22",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+# arboreto's latest PyPI release is 0.1.6; ">=1.1" made `pip install .[infer]`
+# unsatisfiable. dask/distributed are pulled in by arboreto but pinned here too
+# because the adapter injects its own client.
+# dask and distributed 2024.4.2: GENIE3 and GRNBoost2 fail to import with older releases on current CPython 3.11.
+infer = ["arboreto>=0.1.6", "scikit-learn>=1.3", "dask>=2024.4.2", "distributed>=2024.4.2"]
+# decoupler 1.7: 1.6.0 cannot be imported with the numba that current numpy needs.
+dorothea = ["decoupler>=1.7"]
+# pyarrow: parquet exchange with container plugins. pyyaml: YAML plugin specs
+# (JSON specs need nothing). Both degrade with an explicit message when absent,
+# but a documented capability must have a declared way to install it.
+plugins = ["pyarrow>=12.0", "pyyaml>=6.0"]
+# hatchling: tests/test_wheel_install.py builds a wheel offline with --no-build-isolation (same exact pin as [build-system]);
+# loompy: the .loom input tests.
+dev = ["pytest>=7.0", "pyarrow>=12.0", "pyyaml>=6.0", "hatchling==1.32.4", "loompy>=3.0"]
+# 1.54: the pages use width="stretch", icon_position and the light and dark theme options; the interface tests run on the lock's 1.67.
+# plotly 5.5: px.imshow(text_auto=...).
+ui = ["streamlit>=1.54", "plotly>=5.5", "scikit-learn>=1.3"]
+# .loom input: anndata imports loompy lazily, so nothing else declares it
+loom = ["loompy>=3.0"]
+all = [
+    "matplotlib>=3.7",
+    "arboreto>=0.1.6",
+    "scikit-learn>=1.3",
+    "dask>=2024.4.2",
+    "distributed>=2024.4.2",
+    "decoupler>=1.7",
+    "pyarrow>=12.0",
+    "pyyaml>=6.0",
+    "streamlit>=1.54",
+    "plotly>=5.5",
+    "loompy>=3.0",
+]
+
+[project.scripts]
+grnbench = "grnbench.cli_main:main"
+grnbench-prep = "grnbench.cli:main"
+grnbench-infer = "grnbench.cli_infer:main"
+grnbench-eval = "grnbench.cli_eval:main"
+grnbench-run = "grnbench.cli_run:main"
+
+[tool.hatch.build]
+# Google Drive sprinkles desktop.ini through synced folders; never ship them.
+exclude = [
+    "desktop.ini",
+    "**/desktop.ini",
+    "**/__pycache__",
+    "**/*.pyc",
+    ".DS_Store",
+    "**/.DS_Store",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grnbench"]
+
+[tool.hatch.build.targets.sdist]
+# The source distribution is what `pip install` builds from: the package, its licence and citation
+# files, the examples and the documents the README links. The tests, benchmarks, run records and
+# cluster scripts live in the repository and the Zenodo archive, not here (several tests need folders
+# the sdist does not have). List the documents one by one: a glob would also ship files that are not
+# part of the published release. tests/test_rel_f_packaging.py keeps this list equal to the README links.
+include = [
+    "/src",
+    "/examples",
+    "/docs/DIAGNOSTICS.md",
+    "/docs/HPC.md",
+    "/docs/R_BRIDGE.md",
+    "/docs/models_catalog.md",
+    "/docs/models_that_work.md",
+    "/docs/related_work.md",
+    "/docs/tutorial.md",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/CITATION.cff",
+    "/SECURITY.md",
+    "/CONTRIBUTING.md",
+]
+# Tests read paper/ and experiments/, which the sdist does not carry;
+# shipping them would give an sdist whose tests cannot pass. Result files stay in git.
+exclude = ["/benchmarks/results", "/docs/meetings", "/docs/history"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # anndata warns before grnbench aggregates duplicated gene symbols on purpose
+    "ignore:Variable names are not unique:UserWarning",
+]

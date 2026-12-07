@@ -1,0 +1,8 @@
+registered tasks: same (120 committed, 120 rerun)
+scored tasks: same (119 committed, 119 rerun)
+unscored tasks: committed ['cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9']; rerun ['cxg__10x-5-v1__homo-sapiens__bone-marrow__965386e9']
+declared comparisons: same (4 checked, 4 expected)
+primary EPR lift: mean paired difference rerun - committed +0.000000 (se 0.000000, n = 119); TOST margin 0.02, p = 0: equivalent
+mean effect: committed +0.148524, rerun +0.148524
+listed, not deciding: primary inputs outside rtol 1e-6: 0 of 238
+verdict: level 2 MET

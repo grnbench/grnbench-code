@@ -1,0 +1,119 @@
+{
+ "failure_as_random": {
+  "cells_set_to_one": [
+   [
+    "10x-3-v2__mus-musculus__spinal-cord__8ef59750",
+    "aracne3"
+   ]
+  ],
+  "n_cells_set_to_one": 1,
+  "n_datasets": 40,
+  "n_methods": 28
+ },
+ "family": "auprc_ratio_baseline",
+ "label": "exploratory, never a registered decision",
+ "log": {
+  "reason": null,
+  "written": true
+ },
+ "one_unit_per_group": {
+  "groups": {
+   "homo-sapiens__brain": [
+    "10x-multiome__homo-sapiens__brain__00f15b43",
+    "10x-multiome__homo-sapiens__brain__5662e542",
+    "10x-multiome__homo-sapiens__brain__bdc7e498"
+   ],
+   "homo-sapiens__breast": [
+    "10x-3-v2__homo-sapiens__breast__44941fdb"
+   ],
+   "homo-sapiens__bronchial-mucosa": [
+    "cel-seq2__homo-sapiens__bronchial-mucosa__d2bc2703"
+   ],
+   "homo-sapiens__cerebral-cortex": [
+    "smart-seq2__homo-sapiens__cerebral-cortex__774c18c5"
+   ],
+   "homo-sapiens__chest-wall": [
+    "10x-3-v3__homo-sapiens__chest-wall__743473de"
+   ],
+   "homo-sapiens__colon": [
+    "10x-3-v3__homo-sapiens__colon__4269074c"
+   ],
+   "homo-sapiens__cortex-of-kidney": [
+    "10x-3-v2__homo-sapiens__cortex-of-kidney__2fc9c59f"
+   ],
+   "homo-sapiens__cranial-neural-crest": [
+    "10x-multiome__homo-sapiens__cranial-neural-crest__805832dc"
+   ],
+   "homo-sapiens__duodenum": [
+    "10x-3-v2__homo-sapiens__duodenum__ee195b7d"
+   ],
+   "homo-sapiens__entorhinal-cortex": [
+    "10x-3-v2__homo-sapiens__entorhinal-cortex__06b91002",
+    "10x-3-v2__homo-sapiens__entorhinal-cortex__f9ad5649"
+   ],
+   "homo-sapiens__kidney": [
+    "10x-3-v2__homo-sapiens__kidney__4c6f9f26"
+   ],
+   "homo-sapiens__liver": [
+    "10x-3-v3__homo-sapiens__liver__ef0d813e"
+   ],
+   "homo-sapiens__lung": [
+    "10x-5-v1__homo-sapiens__lung__62315937",
+    "10x-5-v1__homo-sapiens__lung__7b3368a5"
+   ],
+   "homo-sapiens__pancreas": [
+    "cel-seq2__homo-sapiens__pancreas__b07e5164"
+   ],
+   "homo-sapiens__peripheral-zone-of-prostate": [
+    "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__df287f8d",
+    "10x-3-v2__homo-sapiens__peripheral-zone-of-prostate__ea426edb"
+   ],
+   "homo-sapiens__primary-motor-cortex": [
+    "10x-3-v3__homo-sapiens__primary-motor-cortex__9b686bb6"
+   ],
+   "homo-sapiens__prostate-gland": [
+    "10x-3-v3__homo-sapiens__prostate-gland__20de8570"
+   ],
+   "homo-sapiens__respiratory-airway": [
+    "10x-3-v3__homo-sapiens__respiratory-airway__b25f3834",
+    "10x-3-v3__homo-sapiens__respiratory-airway__eec804b9"
+   ],
+   "homo-sapiens__retina": [
+    "10x-3-v3__homo-sapiens__retina__d95ab381"
+   ],
+   "homo-sapiens__superior-frontal-gyrus": [
+    "10x-3-v2__homo-sapiens__superior-frontal-gyrus__1492eb6b",
+    "10x-3-v2__homo-sapiens__superior-frontal-gyrus__b94e3bdf"
+   ],
+   "homo-sapiens__telencephalon": [
+    "10x-3-v3__homo-sapiens__telencephalon__6fc37633"
+   ],
+   "mus-musculus__autopod-skin": [
+    "10x-3-v3__mus-musculus__autopod-skin__1398f3a9",
+    "10x-3-v3__mus-musculus__autopod-skin__389b1fd4",
+    "10x-3-v3__mus-musculus__autopod-skin__5bc26721"
+   ],
+   "mus-musculus__brown-adipose-tissue": [
+    "smart-seq2__mus-musculus__brown-adipose-tissue__8f1bc86b"
+   ],
+   "mus-musculus__diaphragm": [
+    "smart-seq2__mus-musculus__diaphragm__cbd62079"
+   ],
+   "mus-musculus__epididymal-fat-pad": [
+    "10x-3-v3__mus-musculus__epididymal-fat-pad__e2529f66"
+   ],
+   "mus-musculus__kidney": [
+    "smart-seq2__mus-musculus__kidney__524179b0"
+   ],
+   "mus-musculus__ovary": [
+    "10x-3-v3__mus-musculus__ovary__c32b7e3d"
+   ],
+   "mus-musculus__primary-motor-cortex": [
+    "10x-3-v3__mus-musculus__primary-motor-cortex__4ec57620",
+    "patch-seq__mus-musculus__primary-motor-cortex__341a0702",
+    "patch-seq__mus-musculus__primary-motor-cortex__bf6a5c78"
+   ]
+  },
+  "n_groups": 28
+ }
+}

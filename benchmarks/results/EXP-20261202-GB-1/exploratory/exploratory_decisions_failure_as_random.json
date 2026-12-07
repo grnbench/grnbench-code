@@ -1,0 +1,12 @@
+{
+ "changed": 2,
+ "not_in_exploratory": 0,
+ "not_in_registered": 0,
+ "pairs_exploratory": 378,
+ "pairs_registered": 378,
+ "supported_exploratory": 271,
+ "supported_registered": 269,
+ "supported_to_unresolved": 0,
+ "unresolved_to_supported": 2,
+ "winner_flipped": 0
+}

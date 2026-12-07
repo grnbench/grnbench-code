@@ -1,0 +1,18 @@
+{
+ "arm": "off",
+ "genes_in_db": 828,
+ "genes_total": 1116,
+ "m_pearson_motif_auto_auprc_ratio": 1.530314675827984,
+ "m_pearson_motif_auto_epr": 1.584619430241052,
+ "m_pearson_motif_baseline_auprc_ratio": 1.530314675827984,
+ "m_pearson_motif_baseline_epr": 1.584619430241052,
+ "m_pearson_signed_auto_auprc_ratio": 1.3494950618106145,
+ "m_pearson_signed_auto_epr": 2.1267260774287804,
+ "m_pearson_signed_baseline_auprc_ratio": 1.3494950618106145,
+ "m_pearson_signed_baseline_epr": 2.1267260774287804,
+ "n_eval": 13499,
+ "n_eval_in": 13499,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v3__homo-sapiens__telencephalon__6fc37633"
+}

@@ -1,0 +1,92 @@
+{
+ "clean": [
+  {
+   "a": "baseline",
+   "b": "noref_shipped",
+   "n": 78,
+   "excluded": 0,
+   "diff": 0.09119032861868873,
+   "ci": [
+    0.05409104624550313,
+    0.12828961099187433
+   ],
+   "p_a_gt_b": 7.948704340233607e-06,
+   "p_b_gt_a": 1.0,
+   "supported": "baseline"
+  },
+  {
+   "a": "ref_geneset_preserving",
+   "b": "baseline",
+   "n": 78,
+   "excluded": 0,
+   "diff": 0.09372069192928432,
+   "ci": [
+    0.06622059499236783,
+    0.12122078886620082
+   ],
+   "p_a_gt_b": 4.210582086109625e-09,
+   "p_b_gt_a": 1.0,
+   "supported": "ref_geneset_preserving"
+  }
+ ],
+ "doublets_20": [
+  {
+   "a": "baseline",
+   "b": "noref_shipped",
+   "n": 17,
+   "excluded": 0,
+   "diff": 0.1082965917799401,
+   "ci": [
+    0.02598840141458353,
+    0.19060478214529666
+   ],
+   "p_a_gt_b": 0.01969361289972199,
+   "p_b_gt_a": 1.0,
+   "supported": "baseline"
+  },
+  {
+   "a": "ref_geneset_preserving",
+   "b": "baseline",
+   "n": 17,
+   "excluded": 0,
+   "diff": 0.07342682678517826,
+   "ci": [
+    0.026942574094389313,
+    0.1199110794759672
+   ],
+   "p_a_gt_b": 0.008158349428115072,
+   "p_b_gt_a": 1.0,
+   "supported": "ref_geneset_preserving"
+  }
+ ],
+ "damaged_15": [
+  {
+   "a": "baseline",
+   "b": "noref_shipped",
+   "n": 17,
+   "excluded": 0,
+   "diff": 0.10127941574613103,
+   "ci": [
+    -0.013154074497098711,
+    0.21571290598936077
+   ],
+   "p_a_gt_b": 0.11848212721455323,
+   "p_b_gt_a": 1.0,
+   "supported": "unresolved"
+  },
+  {
+   "a": "ref_geneset_preserving",
+   "b": "baseline",
+   "n": 17,
+   "excluded": 0,
+   "diff": 0.13591829343881687,
+   "ci": [
+    0.07025876482463655,
+    0.20157782205299718
+   ],
+   "p_a_gt_b": 0.0009164772505748525,
+   "p_b_gt_a": 1.0,
+   "supported": "ref_geneset_preserving"
+  }
+ ]
+}

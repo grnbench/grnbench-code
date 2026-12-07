@@ -1,0 +1,18 @@
+{
+ "arm": "null",
+ "genes_in_db": 903,
+ "genes_total": 1120,
+ "m_pearson_motif_auto_auprc_ratio": 1.8938179636097798,
+ "m_pearson_motif_auto_epr": 3.4258191293946774,
+ "m_pearson_motif_baseline_auprc_ratio": 1.91914493769487,
+ "m_pearson_motif_baseline_epr": 3.0291562924400184,
+ "m_pearson_signed_auto_auprc_ratio": 1.6571313668868157,
+ "m_pearson_signed_auto_epr": 2.8929139314888386,
+ "m_pearson_signed_baseline_auprc_ratio": 1.7749940496802852,
+ "m_pearson_signed_baseline_epr": 3.3320719216840198,
+ "n_eval": 10158,
+ "n_eval_in": 10158,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "task": "cxg__10x-3-v2__homo-sapiens__breast__44941fdb"
+}

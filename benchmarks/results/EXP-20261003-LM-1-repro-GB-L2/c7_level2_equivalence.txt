@@ -1,0 +1,10 @@
+tasks: same (60 committed, 60 rerun)
+declared comparisons: same n, exclusions, direction and Holm decision (6 rows checked, 6 expected)
+primary baseline - noref_shipped | eval_mean | clean: mean paired difference rerun - committed +0.00000 (se 0.00000, n = 20); TOST margin 0.02, alpha 0.05: p = 0, equivalent
+  mean effect: committed +0.0890, rerun +0.0890
+primary ref_geneset_preserving - baseline | eval_mean | clean: mean paired difference rerun - committed +0.00000 (se 0.00000, n = 20); TOST margin 0.02, alpha 0.05: p = 0, equivalent
+  mean effect: committed +0.0228, rerun +0.0228
+code commit: committed a1532ba19bd997b1da4423825e680072b56b9ed1, rerun a1532ba19bd997b1da4423825e680072b56b9ed1
+non-vacuity: all checks hold
+listed, not deciding: primary inputs outside rtol 1e-6: 0 of 60; datasets with flipped planner choices: 0
+verdict: level 2 MET

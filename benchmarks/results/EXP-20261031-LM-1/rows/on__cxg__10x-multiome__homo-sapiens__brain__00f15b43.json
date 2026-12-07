@@ -1,0 +1,23 @@
+{
+ "arm": "on",
+ "genes_in_db": 1017,
+ "genes_total": 1103,
+ "m_pearson_motif_auto_auprc_ratio": 1.2124936402809001,
+ "m_pearson_motif_auto_epr": 1.6017436452530707,
+ "m_pearson_motif_baseline_auprc_ratio": 1.382524608624131,
+ "m_pearson_motif_baseline_epr": 2.119404493901467,
+ "m_pearson_signed_auto_auprc_ratio": 1.1324725789540089,
+ "m_pearson_signed_auto_epr": 1.8305641660035092,
+ "m_pearson_signed_baseline_auprc_ratio": 1.1762551719927474,
+ "m_pearson_signed_baseline_epr": 1.8067054702110867,
+ "n_blocked": 0,
+ "n_eval": 13415,
+ "n_eval_in": 13415,
+ "n_eval_renamed": 6,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "snapshot_sha256": {
+  "hgnc_complete_set.txt": "d93ce6b22d01dc1e1ded28857246951d605ead47ed17ef973ad1142b1d13bed0"
+ },
+ "task": "cxg__10x-multiome__homo-sapiens__brain__00f15b43"
+}

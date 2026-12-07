@@ -1,0 +1,23 @@
+{
+ "arm": "on",
+ "genes_in_db": 957,
+ "genes_total": 1117,
+ "m_pearson_motif_auto_auprc_ratio": 1.726362431722293,
+ "m_pearson_motif_auto_epr": 2.594853109751449,
+ "m_pearson_motif_baseline_auprc_ratio": 1.3976714970342383,
+ "m_pearson_motif_baseline_epr": 2.416475863502415,
+ "m_pearson_signed_auto_auprc_ratio": 1.3666291086605817,
+ "m_pearson_signed_auto_epr": 2.0913741481578842,
+ "m_pearson_signed_baseline_auprc_ratio": 1.2781496158304992,
+ "m_pearson_signed_baseline_epr": 1.9985890600395912,
+ "n_blocked": 0,
+ "n_eval": 13355,
+ "n_eval_in": 13355,
+ "n_eval_renamed": 3,
+ "n_tfs": 150,
+ "n_tfs_in": 150,
+ "snapshot_sha256": {
+  "hgnc_complete_set.txt": "d93ce6b22d01dc1e1ded28857246951d605ead47ed17ef973ad1142b1d13bed0"
+ },
+ "task": "cxg__10x-3-v2__homo-sapiens__duodenum__ee195b7d"
+}
